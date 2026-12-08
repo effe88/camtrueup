@@ -23,9 +23,9 @@ import {
   generateTenantDisputeLetterHtml,
 } from './core/xlsx_writer.js';
 
-// Polar.sh checkout links (isolated constants; when empty, modal offers direct license key activation + email contact)
-const POLAR_TENANT_CHECKOUT = '';
-const POLAR_LANDLORD_CHECKOUT = '';
+// Live Polar.sh checkout links (ClearDesk Tools — Approved & Verified 2026-12-08)
+const POLAR_TENANT_CHECKOUT = 'https://buy.polar.sh/polar_cl_uVauzIvzQ2wkdOhbCHHQNKMBrD5TEaoJSgBR20VGYiv';
+const POLAR_LANDLORD_CHECKOUT = 'https://buy.polar.sh/polar_cl_iBsFFuDrXzEWepwvbzbOjlFtPEXjHdA3abwJE38Xpdg';
 const LICENSE_STORAGE_KEY = 'camtrueup_license_v1';
 
 // ---------------------------------------------------------------------------
@@ -793,8 +793,14 @@ function wireEvents() {
   dom.btnDownloadXlsx.addEventListener('click', handleDownloadXlsx);
   dom.btnExportLetter.addEventListener('click', handlePrintBatchOrDispute);
   dom.btnOpenActivation.addEventListener('click', () => openLicenseModal('activate'));
-  dom.btnPricingTenant.addEventListener('click', () => openLicenseModal('activate'));
-  dom.btnPricingLandlord.addEventListener('click', () => openLicenseModal('activate'));
+  dom.btnPricingTenant.addEventListener('click', () => {
+    openLicenseModal('activate');
+    if (POLAR_TENANT_CHECKOUT) window.open(POLAR_TENANT_CHECKOUT, '_blank', 'noopener,noreferrer');
+  });
+  dom.btnPricingLandlord.addEventListener('click', () => {
+    openLicenseModal('activate');
+    if (POLAR_LANDLORD_CHECKOUT) window.open(POLAR_LANDLORD_CHECKOUT, '_blank', 'noopener,noreferrer');
+  });
 
   dom.btnCloseModal.addEventListener('click', closeLicenseModal);
   dom.licenseModal.addEventListener('click', (e) => {

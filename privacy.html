@@ -31,7 +31,7 @@
     <p>CAMTrueUp (Web App and Chrome Extension) parses QuickBooks Online Profit &amp; Loss by Class CSVs, AppFolio, Buildium, Xero general ledger exports, landlord CAM statements, and tenant rent roll inputs strictly inside your browser's local memory. Every workspace page enforces <code>Content-Security-Policy: connect-src 'none'</code>, technically preventing outbound network transmission of your financial files or lease terms.</p>
 
     <h2>2. Chrome Extension Permissions</h2>
-    <p>The CAMTrueUp Chrome Extension requests only the <code>storage</code> permission to save optional building lease profiles and offline license status locally on your device. It requests zero host permissions, zero OAuth accounting tokens, zero browsing history access, and zero third-party analytics trackers.</p>
+    <p>The CAMTrueUp Chrome Extension requests zero Chrome extension permissions and zero host permissions. Optional building lease profiles and offline license state are saved locally on your device using standard browser <code>localStorage</code>. It requests zero OAuth accounting tokens, zero browsing history access, and zero third-party analytics trackers.</p>
 
     <h2>3. Payments &amp; Licensing</h2>
     <p>Optional one-time Tenant Audit Pass and Landlord Building Pass purchases are processed externally by Polar.sh acting as Merchant of Record. CAMTrueUp never collects, transmits, or stores payment card numbers or billing credentials.</p>

@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>CAMTrueUp | Offline Commercial NNN CAM Reconciliation &amp; Tenant Audit</title>
+  <meta name="description" content="Browser-local commercial NNN CAM reconciliation and tenant overcharge audit tool. Parse QuickBooks P&L by Class, enforce variable-only vacancy gross-ups, compute 3-mode controllable caps, and export a 62-formula Excel workbook." />
+  <link rel="canonical" href="https://effe88.github.io/camtrueup/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Crect x='6' y='6' width='10' height='10' fill='%23d92b21'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CAMTrueUp | Offline Commercial NNN CAM Reconciliation &amp; Tenant Audit" />
+  <meta property="og:description" content="Catch unallocated QuickBooks leakage, CapEx traps, illegal fixed-cost gross-ups, and denominator inflation locally in your browser." />
+  <meta property="og:url" content="https://effe88.github.io/camtrueup/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="fonts.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f2f2f2;
+      --ink: #0a0a0a;
+      --muted: #4a4a4a;
+      --accent: #d92b21;
+      --accent-dark: #b82118;
+      --accent-ink: #ffffff;
+      --field-1: #0a0a0a;
+      --field-1-ink: #ffffff;
+      --field-muted: #d4d4d4;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: 32px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       1. MONUMENTAL HERO ("The name as a monument" + "Film title, bottom edge")
+       ========================================================================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 620px;
+      max-height: 1040px;
+      background: var(--field-1);
+      color: var(--field-1-ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      opacity: 0;
+      transition: opacity 1.6s ease-out;
+      will-change: opacity;
+    }
+
+    .hero-slide.is-active {
+      opacity: 1;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.45) 36%, rgba(10, 10, 10, 0.14) 68%, rgba(10, 10, 10, 0.48) 100%); /* taste-skill-ignore */
+    }
+
+    .hero-nav {
+      position: relative;
+      z-index: 4;
+      padding-top: 24px;
+      padding-bottom: 12px;
+    }
+
+    .hero-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--field-1-ink);
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 18px;
+      color: var(--field-1-ink);
+      transition: opacity 0.25s var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      opacity: 0.72;
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 5;
+      padding-bottom: 22px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 18px;
+    }
+
+    .hero-support {
+      margin: 0;
+      max-width: 44ch;
+      font-size: 18px;
+      line-height: 1.38;
+      color: #f5f5f5;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 26px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 0;
+      text-decoration: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .hero-monument {
+      margin: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: clamp(72px, 18.2vw, 256px);
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--field-1-ink);
+      text-align: center;
+      white-space: nowrap;
+      user-select: text;
+    }
+
+    /* =========================================================================
+       2. EDITORIAL INTRO ("Title, note, facts row")
+       ========================================================================= */
+    .intro-section {
+      padding: 112px 0 96px;
+      background: var(--bg);
+    }
+
+    .intro-split {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: end;
+    }
+
+    .intro-title-col {
+      grid-column: 1 / 7;
+    }
+
+    .intro-note-col {
+      grid-column: 8 / 13;
+    }
+
+    .section-heading-xl {
+      margin: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 72px;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .section-heading-lg {
+      margin: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .section-heading-md {
+      margin: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .intro-note {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .facts-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 72px;
+    }
+
+    .fact-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .fact-desc {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.38;
+      color: var(--muted);
+    }
+
+    .editorial-pair {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 72px;
+      align-items: stretch;
+    }
+
+    .editorial-frame-wide {
+      grid-column: 1 / 8;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .editorial-frame-side {
+      grid-column: 8 / 13;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .editorial-frame-wide img,
+    .editorial-frame-side img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .editorial-frame-wide:hover img,
+    .editorial-frame-side:hover img {
+      transform: scale(1.02);
+    }
+
+    /* =========================================================================
+       3. LIVE INTERACTIVE CAM AUDIT WORKSPACE
+       ========================================================================= */
+    .workspace-section {
+      background: var(--surface);
+      padding: 88px 0 96px;
+    }
+
+    .workspace-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .workspace-subtitle {
+      margin: 8px 0 0;
+      max-width: 58ch;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .mode-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ui-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    }
+
+    .mode-toolbar .ui-btn {
+      background: var(--bg);
+    }
+
+    .ui-btn:hover,
+    .ui-btn.is-active {
+      background: var(--ink);
+      color: var(--field-1-ink);
+    }
+
+    .ui-btn-accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .ui-btn-accent:hover {
+      background: var(--accent-dark);
+      color: var(--accent-ink);
+    }
+
+    .ui-btn-dark {
+      background: var(--ink);
+      color: var(--field-1-ink);
+    }
+
+    .ui-btn-dark:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .workspace-grid-top {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg);
+      padding: 24px;
+      min-width: 0;
+    }
+
+    .panel-ingest {
+      grid-column: 1 / 6;
+    }
+
+    .panel-params {
+      grid-column: 6 / 13;
+    }
+
+    .panel-title {
+      margin: 0 0 12px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+
+    .dropzone {
+      background: var(--surface);
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-out);
+    }
+
+    .dropzone.is-dragover {
+      background: #fae8e7;
+    }
+
+    .dropzone-head {
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .dropzone-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .file-input-hidden {
+      position: absolute;
+      width: 0;
+      height: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .paste-label {
+      display: block;
+      margin: 14px 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    textarea.paste-box {
+      width: 100%;
+      min-height: 104px;
+      padding: 10px 12px;
+      border: 1px solid #bdbdbd;
+      background: var(--bg);
+      font-size: 14px;
+      line-height: 1.35;
+      resize: vertical;
+    }
+
+    .ingest-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .format-meta {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-wide {
+      grid-column: span 2;
+    }
+
+    .field label {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 38px;
+      padding: 6px 10px;
+      border: 1px solid #bdbdbd;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tenant-audit-subpanel {
+      margin-top: 20px;
+      padding: 18px;
+      background: var(--surface);
+    }
+
+    .tenant-audit-subpanel[hidden] {
+      display: none;
+    }
+
+    .subpanel-heading {
+      margin: 0 0 10px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.02em;
+      color: var(--accent-dark);
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+    }
+
+    /* KPI Ledger Bar */
+    .kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2px;
+      background: #262626;
+      color: var(--field-1-ink);
+      margin-bottom: 20px;
+    }
+
+    .kpi-cell {
+      padding: 20px 22px;
+      background: var(--ink);
+    }
+
+    .kpi-cell-accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .kpi-label {
+      font-size: 14px;
+      line-height: 1.25;
+      color: #d4d4d4;
+      margin-bottom: 6px;
+    }
+
+    .kpi-cell-accent .kpi-label {
+      color: #fff2f1;
+    }
+
+    .kpi-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-value-flag {
+      color: #ff8e87;
+    }
+
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 14px;
+      color: #c7c7c7;
+    }
+
+    .kpi-cell-accent .kpi-sub {
+      color: #ffffff;
+    }
+
+    /* Audit Red Flags Panel */
+    .flags-panel {
+      background: var(--bg);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .flags-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .flags-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .flag-item {
+      padding: 12px 0;
+      background: transparent;
+    }
+
+    .flag-item.is-critical {
+      padding: 14px 16px;
+      background: #fdf2f2;
+    }
+
+    .flag-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .flag-title {
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .flag-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--accent-dark);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .flag-item:not(.is-critical) .flag-amount {
+      color: var(--ink);
+    }
+
+    .flag-detail {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.38;
+      color: var(--muted);
+    }
+
+    /* Interactive GL Table & Tenant Matrix */
+    .table-panel {
+      background: var(--bg);
+      padding: 24px;
+      margin-bottom: 20px;
+      min-width: 0;
+    }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      min-height: 36px;
+      padding: 6px 14px;
+      border: 0;
+      background: var(--surface);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .filter-btn.is-active {
+      background: var(--ink);
+      color: var(--field-1-ink);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .table-scroll-gl {
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    table.audit-table th,
+    table.audit-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e2e2;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.audit-table th {
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    table.audit-table th.num,
+    table.audit-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    table.audit-table tr.is-flagged {
+      background: #fdf6f6;
+    }
+
+    table.audit-table tr.is-excluded td.acct-cell {
+      color: var(--muted);
+    }
+
+    select.cat-select {
+      padding: 5px 8px;
+      border: 1px solid #bdbdbd;
+      background: var(--bg);
+      font-size: 14px;
+      max-width: 240px;
+    }
+
+    .row-toggle-btn {
+      min-height: 32px;
+      padding: 6px 12px;
+      border: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .row-toggle-btn:hover {
+      background: var(--ink);
+      color: var(--field-1-ink);
+    }
+
+    .row-toggle-btn.is-excluded {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .status-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .status-text.is-flag {
+      color: var(--accent-dark);
+    }
+
+    /* Statement / Audit Summary Preview Drawer */
+    .statement-preview {
+      margin-top: 18px;
+      padding: 18px 20px;
+      background: var(--surface);
+    }
+
+    .statement-preview-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .statement-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .statement-stat {
+      background: transparent;
+      padding: 8px 0;
+    }
+
+    .statement-stat-label {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .statement-stat-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      line-height: 1;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Post-Proof Export & Activation Bar */
+    .export-bar {
+      background: var(--ink);
+      color: var(--field-1-ink);
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .export-status-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      line-height: 1;
+      margin: 0 0 4px;
+    }
+
+    .export-status-note {
+      margin: 0;
+      font-size: 16px;
+      color: var(--field-muted);
+      max-width: 54ch;
+    }
+
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 20px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    }
+
+    .btn-light:hover {
+      background: #e5e5e5;
+    }
+
+    [data-ui] .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 18px;
+      background: #262626;
+      color: var(--field-1-ink);
+      border: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    [data-ui] .btn-outline-light:hover {
+      background: #404040;
+    }
+
+    /* =========================================================================
+       4. HOW IT AUDITS ("One-size name columns" — pure typography, 0 boxes)
+       ========================================================================= */
+    .capabilities-section {
+      padding: 112px 0;
+      background: var(--bg);
+    }
+
+    .capabilities-head {
+      margin-bottom: 56px;
+    }
+
+    .cap-columns {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .cap-col-1 { grid-column: 1 / 4; }
+    .cap-col-2 { grid-column: 4 / 7; }
+    .cap-col-3 { grid-column: 7 / 10; }
+    .cap-col-detail { grid-column: 10 / 13; }
+
+    .cap-group-title {
+      margin: 0 0 18px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .cap-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cap-item-btn {
+      background: none;
+      border: 0;
+      padding: 2px 0;
+      text-align: left;
+      font-size: 18px;
+      line-height: 1.3;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+
+    .cap-item-btn:hover,
+    .cap-item-btn:focus-visible,
+    .cap-item-btn.is-active {
+      color: var(--ink);
+      transform: translateX(3px);
+    }
+
+    .cap-detail-text {
+      margin: 38px 0 0;
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .cap-mobile-summary {
+      display: none;
+      margin: 12px 0 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       5. QUIET FIGURE LINES ("Quiet figure lines" + arch_square.jpg)
+       ========================================================================= */
+    .stats-section {
+      padding: 104px 0;
+      background: var(--surface);
+    }
+
+    .stats-layout {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .stats-list-col {
+      grid-column: 1 / 8;
+    }
+
+    .stats-photo-col {
+      grid-column: 9 / 13;
+      margin-top: 32px;
+    }
+
+    .stats-photo-col img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .stats-heading-wrap {
+      margin-left: 156px;
+      margin-bottom: 40px;
+    }
+
+    .figure-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin: 0;
+    }
+
+    .figure-row {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 24px;
+      align-items: baseline;
+    }
+
+    .figure-num {
+      text-align: right;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      line-height: 0.95;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+
+    .figure-copy {
+      margin: 0;
+      max-width: 42ch;
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       6. PRICING & GUIDES
+       ========================================================================= */
+    .pricing-section {
+      padding: 112px 0;
+      background: var(--bg);
+    }
+
+    .pricing-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+
+    .pricing-lead {
+      margin: 0;
+      max-width: 44ch;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .pricing-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .tier-panel {
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .tier-light {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .tier-dark {
+      background: var(--field-1);
+      color: var(--field-1-ink);
+    }
+
+    .tier-title {
+      margin: 0 0 8px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      line-height: 0.95;
+    }
+
+    .tier-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      line-height: 0.9;
+      margin: 0 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-sub {
+      margin: 0 0 18px;
+      font-size: 16px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .tier-dark .tier-sub {
+      color: #c7c7c7;
+    }
+
+    .tier-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .tier-dark .tier-list {
+      color: #e5e5e5;
+    }
+
+    .tier-compare {
+      margin: 32px 0 0;
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    .guides-section {
+      padding: 96px 0 112px;
+      background: var(--surface);
+    }
+
+    .guides-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 48px;
+    }
+
+    .guide-link-item {
+      display: block;
+      text-decoration: none;
+      padding: 8px 0;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .guide-link-item:hover {
+      transform: translateX(4px);
+    }
+
+    .guide-link-title {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .guide-link-item:hover .guide-link-title {
+      color: var(--accent-dark);
+    }
+
+    .guide-link-desc {
+      display: block;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       7. INVERSE MONUMENT FOOTER
+       ========================================================================= */
+    .site-footer {
+      background: var(--field-1);
+      color: var(--field-1-ink);
+      padding: 56px 0 40px;
+    }
+
+    .footer-monument {
+      margin: 0 0 48px;
+      padding-top: 12px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: clamp(68px, 16.5vw, 240px);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--field-1-ink);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .footer-mid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 56px;
+      align-items: start;
+    }
+
+    .footer-contact {
+      grid-column: 1 / 7;
+    }
+
+    .footer-email {
+      display: inline-block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      line-height: 1;
+      color: #ff6a61;
+      text-decoration: none;
+      margin-bottom: 12px;
+    }
+
+    .footer-email:hover {
+      color: #ffffff;
+    }
+
+    .footer-tag {
+      margin: 0;
+      font-size: 18px;
+      color: #d4d4d4;
+      max-width: 42ch;
+    }
+
+    .footer-links-col-1 {
+      grid-column: 8 / 10;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links-col-2 {
+      grid-column: 10 / 13;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links-col-1 a,
+    .footer-links-col-2 a {
+      text-decoration: none;
+      font-size: 16px;
+      color: #f5f5f5;
+    }
+
+    .footer-links-col-1 a:hover,
+    .footer-links-col-2 a:hover {
+      color: #ff6a61;
+    }
+
+    .footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      font-size: 14px;
+      color: #c7c7c7;
+    }
+
+    .footer-legal p {
+      margin: 0;
+      max-width: 78ch;
+    }
+
+    /* =========================================================================
+       8. LICENSE & ACTIVATION MODAL
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 10, 10, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 32px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      line-height: 0.95;
+    }
+
+    .modal-close {
+      background: var(--surface);
+      border: 0;
+      min-width: 40px;
+      min-height: 40px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .modal-copy {
+      margin: 0 0 18px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .modal-checkout-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .modal-input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .modal-input-row input {
+      flex: 1;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid #737373;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-feedback {
+      min-height: 22px;
+      font-size: 15px;
+      color: var(--accent-dark);
+      margin: 6px 0 0;
+    }
+
+    .modal-feedback.is-ok {
+      color: #14532d;
+    }
+
+    /* Reveal Motion (visible immediately under reduced-motion; never opacity 0) */
+    .reveal-el {
+      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+    }
+
+    .reveal-el.is-pending {
+      opacity: 0.96;
+      transform: translateY(14px);
+    }
+
+    .reveal-el.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-slide,
+      .editorial-frame-wide img,
+      .editorial-frame-side img,
+      .reveal-el {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      .hero-slide:not(:first-child) {
+        opacity: 0 !important;
+      }
+      .hero-slide:first-child {
+        opacity: 1 !important;
+      }
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (1024px, 768px, 600px)
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .workspace-grid-top {
+        grid-template-columns: 1fr;
+      }
+      .panel-ingest,
+      .panel-params {
+        grid-column: 1 / -1;
+      }
+      .kpi-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-cell-accent {
+        grid-column: 1 / -1;
+      }
+      .flags-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .container {
+        padding-inline: 24px;
+      }
+      .intro-note,
+      .workspace-subtitle,
+      .pricing-lead,
+      .tier-compare,
+      .figure-copy,
+      .footer-tag {
+        max-width: none;
+      }
+      .intro-split {
+        grid-template-columns: 1fr;
+      }
+      .intro-title-col,
+      .intro-note-col {
+        grid-column: 1 / -1;
+      }
+      .facts-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .editorial-frame-wide,
+      .editorial-frame-side {
+        grid-column: 1 / -1;
+      }
+      .cap-columns {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .cap-col-1,
+      .cap-col-2,
+      .cap-col-3 {
+        grid-column: 1 / -1;
+      }
+      .cap-col-detail {
+        display: none;
+      }
+      .cap-mobile-summary {
+        display: block;
+      }
+      .stats-layout {
+        grid-template-columns: 1fr;
+      }
+      .stats-list-col,
+      .stats-photo-col {
+        grid-column: 1 / -1;
+      }
+      .stats-heading-wrap {
+        margin-left: 144px;
+      }
+      .figure-row {
+        grid-template-columns: 120px minmax(0, 1fr);
+      }
+      .pricing-split,
+      .guides-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-mid {
+        grid-template-columns: 1fr;
+      }
+      .footer-contact,
+      .footer-links-col-1,
+      .footer-links-col-2 {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding-inline: 18px;
+      }
+      .btn-primary,
+      .btn-light,
+      [data-ui] .btn-outline-light,
+      .ui-btn {
+        white-space: normal;
+        text-align: center;
+        max-width: 100%;
+      }
+      .export-actions {
+        width: 100%;
+      }
+      .export-actions > button {
+        width: 100%;
+      }
+      .nav-links {
+        gap: 14px;
+      }
+      .nav-links a {
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .nav-hide-mobile {
+        display: none;
+      }
+      .hero-meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .hero-support {
+        max-width: none;
+      }
+      .hero-monument {
+        font-size: 21vw;
+      }
+      .footer-monument {
+        font-size: 20.5vw;
+      }
+      .form-grid,
+      .statement-grid {
+        grid-template-columns: 1fr;
+      }
+      .field-wide {
+        grid-column: span 1;
+      }
+      .kpi-bar {
+        grid-template-columns: 1fr;
+      }
+      .modal-input-row {
+        flex-direction: column;
+      }
+      .stats-heading-wrap {
+        margin-left: 0;
+      }
+      .figure-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .figure-num {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. MONUMENTAL ARCHITECTURAL HERO -->
+  <section class="hero" id="top">
+    <div class="hero-slides" aria-hidden="true">
+      <img class="hero-slide is-active" src="images/hero_arch_1.jpg" width="1600" height="1000" alt="White angular concrete building against a dark sky" />
+      <img class="hero-slide" src="images/hero_arch_2.jpg" width="1600" height="1000" alt="Curving glass and steel lattice roof in black and white" />
+      <img class="hero-slide" src="images/hero_arch_3.jpg" width="1600" height="1000" alt="White arched bridge spanning grey water under a pale sky" />
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <header class="hero-nav">
+      <div class="container hero-nav-inner">
+        <a class="brand-lockup" href="#top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>CAMTrueUp</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="#workspace">Workspace</a></li>
+            <li class="nav-hide-mobile"><a href="#how-it-audits">How It Audits</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#guides">Guides</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero-bottom">
+      <div class="container">
+        <div class="hero-meta-row">
+          <p class="hero-support">Offline NNN CAM reconciliation and tenant overcharge audits from your raw QuickBooks, AppFolio, or Buildium ledger.</p>
+          <a class="btn-primary" href="#workspace">Run Free CAM Audit</a>
+        </div>
+        <h1 class="hero-monument">CAMTRUEUP</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EDITORIAL INTRO -->
+  <section class="intro-section" id="overview">
+    <div class="container">
+      <div class="intro-split">
+        <div class="intro-title-col reveal-el">
+          <h2 class="section-heading-xl">Ledger To True-Up</h2>
+        </div>
+        <div class="intro-note-col reveal-el">
+          <p class="intro-note">Commercial leases fail in spreadsheets when QuickBooks P&amp;L classes sit unallocated, fixed taxes get grossed up during vacancy, or capital roof replacements slip into recoverable pools. CAMTrueUp audits every line locally in strict integer cents and builds a 62-formula Excel workbook.</p>
+        </div>
+      </div>
+
+      <div class="facts-row">
+        <div class="reveal-el">
+          <div class="fact-value">100% Offline</div>
+          <p class="fact-desc">Zero cloud uploads, zero OAuth accounting tokens, enforced by CSP connect-src none.</p>
+        </div>
+        <div class="reveal-el">
+          <div class="fact-value">62 Formulas</div>
+          <p class="fact-desc">Four-tab OpenXML Excel workbook linking GL audit lines directly to tenant balances.</p>
+        </div>
+        <div class="reveal-el">
+          <div class="fact-value">$49 / $79 Once</div>
+          <p class="fact-desc">Single one-time pass per role instead of recurring $99 to $299 monthly SaaS fees.</p>
+        </div>
+        <div class="reveal-el">
+          <div class="fact-value">Zero Drift</div>
+          <p class="fact-desc">Every gross-up, pro-rata factor, and cap rule runs in exact integer cents.</p>
+        </div>
+      </div>
+
+      <div class="editorial-pair">
+        <div class="editorial-frame-wide reveal-el">
+          <img src="images/arch_facade.jpg" width="900" height="1200" alt="Apartment block facade with repeating architectural balconies and windows" />
+        </div>
+        <div class="editorial-frame-side reveal-el">
+          <img src="images/arch_interior.jpg" width="900" height="1200" alt="Narrow architectural opening revealing a clean white interior staircase" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. LIVE INTERACTIVE CAM AUDIT WORKSPACE -->
+  <section class="workspace-section" id="workspace">
+    <div class="container">
+      <div class="workspace-header">
+        <div>
+          <h2 class="section-heading-lg">Live Audit Workspace</h2>
+          <p class="workspace-subtitle">Switch between Landlord Reconciliation and Tenant Overcharge Audit, drop any GL CSV or TSV table, and toggle line exclusions with instant recalculation.</p>
+        </div>
+        <div class="mode-toolbar" data-ui>
+          <button type="button" class="ui-btn is-active" id="btnModeLandlord">Landlord / PM Reconciliation</button>
+          <button type="button" class="ui-btn" id="btnModeTenant">Tenant Overcharge Audit</button>
+          <button type="button" class="ui-btn" id="btnLoadSample">Reload Sample Data</button>
+        </div>
+      </div>
+
+      <!-- Row 1: Ingestion + Building & Lease Rules -->
+      <div class="workspace-grid-top">
+        <div class="panel panel-ingest">
+          <h3 class="panel-title">1. GL CSV Dropzone &amp; Paste</h3>
+          <div class="dropzone" id="csvDropzone" tabindex="0" role="button" aria-label="Upload CSV ledger file">
+            <p class="dropzone-head">Drop QuickBooks Online P&amp;L by Class, AppFolio, Buildium, or Xero CSV</p>
+            <p class="dropzone-sub">Processed 100% locally in memory. Nothing leaves your machine.</p>
+            <button type="button" class="ui-btn ui-btn-dark" id="btnPickCsv">Select CSV File</button>
+            <input class="file-input-hidden" type="file" id="csvFileInput" accept=".csv,.tsv,.txt" />
+          </div>
+
+          <label class="paste-label" for="ledgerTextarea">Or paste spreadsheet rows (CSV or Tab-Separated)</label>
+          <textarea class="paste-box" id="ledgerTextarea" spellcheck="false" aria-label="Paste CSV or TSV ledger text"></textarea>
+          <div class="ingest-actions" data-ui>
+            <span class="format-meta num" id="formatMetaText">Detected: QBO_PNL_BY_CLASS</span>
+            <button type="button" class="ui-btn ui-btn-accent" id="btnApplyLedger">Apply Ledger</button>
+          </div>
+        </div>
+
+        <div class="panel panel-params">
+          <h3 class="panel-title">2. Building &amp; Lease Parameters</h3>
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label for="inputPropertyName">Property / Plaza Name</label>
+              <input type="text" id="inputPropertyName" value="Oakridge Retail Plaza" />
+            </div>
+            <div class="field">
+              <label for="inputYear">Reconciliation Year</label>
+              <input type="number" id="inputYear" min="2000" max="2099" value="2026" />
+            </div>
+            <div class="field">
+              <label for="inputGLA">Building Total GLA (RSF)</label>
+              <input type="number" id="inputGLA" min="1" step="100" value="42000" />
+            </div>
+            <div class="field">
+              <label for="inputActualOcc">Actual Occupancy (%)</label>
+              <input type="number" id="inputActualOcc" min="1" max="100" step="0.5" value="84" />
+            </div>
+            <div class="field">
+              <label for="inputTargetOcc">Target Gross-Up (%)</label>
+              <input type="number" id="inputTargetOcc" min="0" max="100" step="0.5" value="95" />
+            </div>
+            <div class="field">
+              <label for="inputAdminCap">Admin Fee Cap (%)</label>
+              <input type="number" id="inputAdminCap" min="0" max="30" step="0.5" value="10" />
+            </div>
+            <div class="field">
+              <label for="inputActiveCapFilter">Default Lease Cap Preview</label>
+              <select id="inputActiveCapFilter">
+                <option value="portfolio">Use Per-Tenant Lease Terms</option>
+                <option value="none">Override All: Uncapped</option>
+                <option value="simple">Override All: Simple Cap</option>
+                <option value="cumulative">Override All: Cumulative Cap</option>
+                <option value="compounding">Override All: Compounding Cap</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inputOverrideCapRate">Override Cap Rate (%)</label>
+              <input type="number" id="inputOverrideCapRate" min="0" max="25" step="0.5" value="5" />
+            </div>
+          </div>
+
+          <!-- Tenant Audit Specific Controls -->
+          <div class="tenant-audit-subpanel" id="tenantControlsWrap" hidden>
+            <h4 class="subpanel-heading">Tenant Lease &amp; Landlord Statement Audit Inputs</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label for="tInputName">Tenant / Practice Name</label>
+                <input type="text" id="tInputName" value="Harbor Dental Partners" />
+              </div>
+              <div class="field">
+                <label for="tInputSuite">Suite</label>
+                <input type="text" id="tInputSuite" value="Suite 104" />
+              </div>
+              <div class="field">
+                <label for="tInputRSF">Tenant RSF</label>
+                <input type="number" id="tInputRSF" min="1" value="4200" />
+              </div>
+              <div class="field">
+                <label for="tInputClaimedDenom">Claimed Denominator RSF</label>
+                <input type="number" id="tInputClaimedDenom" min="1" value="35280" />
+              </div>
+              <div class="field">
+                <label for="tInputBilledTotal">Landlord Billed Total ($)</label>
+                <input type="number" id="tInputBilledTotal" min="0" step="0.01" value="32738.10" />
+              </div>
+              <div class="field">
+                <label for="tInputEstPaid">Estimated Paid ($)</label>
+                <input type="number" id="tInputEstPaid" min="0" step="0.01" value="21800.00" />
+              </div>
+              <div class="field">
+                <label for="tInputCapType">Controllable Cap Type</label>
+                <select id="tInputCapType">
+                  <option value="simple">Simple (Non-Cumulative)</option>
+                  <option value="cumulative">Cumulative</option>
+                  <option value="compounding">Compounding</option>
+                  <option value="none">Uncapped</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tInputCapRate">Cap Rate (%)</label>
+                <input type="number" id="tInputCapRate" min="0" max="25" step="0.5" value="5" />
+              </div>
+              <div class="field">
+                <label for="tInputPriorPsf">Base / Prior Controllable ($/SF)</label>
+                <input type="number" id="tInputPriorPsf" min="0" step="0.01" value="1.20" />
+              </div>
+            </div>
+            <div class="checkbox-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="tCheckFixedGrossUp" checked />
+                <span>Landlord illegally grossed up Fixed Costs (Taxes &amp; Insurance)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="tCheckUnallocBilled" />
+                <span>Landlord billed unallocated QBO "Not Specified" rows</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Live KPI Ledger Strip -->
+      <div class="kpi-bar" id="kpiBar" data-ui>
+        <div class="kpi-cell">
+          <div class="kpi-label">Gross Ledger Expenses</div>
+          <div class="kpi-value num" id="kpiGross">$0.00</div>
+          <div class="kpi-sub num" id="kpiGrossSub">0 GL lines</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Excluded CapEx &amp; QBO Leakage</div>
+          <div class="kpi-value kpi-value-flag num" id="kpiExcluded">$0.00</div>
+          <div class="kpi-sub num" id="kpiExcludedSub">0 flagged rows</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Vacancy Gross-Up Delta</div>
+          <div class="kpi-value num" id="kpiGrossUp">$0.00</div>
+          <div class="kpi-sub num" id="kpiGrossUpSub">Variable pool only</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Recoverable Building Pool</div>
+          <div class="kpi-value num" id="kpiPool">$0.00</div>
+          <div class="kpi-sub num" id="kpiPoolSub">After admin fee cap</div>
+        </div>
+        <div class="kpi-cell kpi-cell-accent">
+          <div class="kpi-label" id="kpiHeadlineLabel">Net True-Up Due</div>
+          <div class="kpi-value num" id="kpiHeadlineValue">$0.00</div>
+          <div class="kpi-sub num" id="kpiHeadlineSub">6 active tenants</div>
+        </div>
+      </div>
+
+      <!-- Row 3: Audit Red Flags Panel -->
+      <div class="flags-panel" id="auditFlagsPanel">
+        <div class="flags-header">
+          <h3 class="panel-title">3. Audit Red Flags &amp; Variance Findings</h3>
+          <span class="format-meta num" id="flagsCountLabel">0 flags detected</span>
+        </div>
+        <div class="flags-list" id="flagsListContainer"></div>
+      </div>
+
+      <!-- Row 4: Interactive GL Line-Item Table -->
+      <div class="table-panel" id="glAuditPanel">
+        <div class="table-toolbar">
+          <h3 class="panel-title">4. Interactive GL Line-Item Classification</h3>
+          <div class="filter-group" data-ui role="group" aria-label="Filter GL rows">
+            <button type="button" class="filter-btn is-active" data-gl-filter="all">All Lines</button>
+            <button type="button" class="filter-btn" data-gl-filter="flagged">Red Flags Only</button>
+            <button type="button" class="filter-btn" data-gl-filter="excluded">Excluded Only</button>
+          </div>
+        </div>
+        <div class="table-scroll table-scroll-gl" id="glTableScroll" data-ui>
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Account &amp; Memo</th>
+                <th>Property / Class</th>
+                <th class="num">Gross ($)</th>
+                <th>Pool Category</th>
+                <th>Audit Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="glTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Row 5: Tenant True-Up Matrix & Free 1-Statement Preview -->
+      <div class="table-panel" id="tenantMatrixPanel">
+        <div class="table-toolbar">
+          <h3 class="panel-title" id="matrixPanelTitle">5. Tenant True-Up Matrix</h3>
+          <span class="format-meta num" id="matrixSummaryMeta">42,000 GLA</span>
+        </div>
+        <div class="table-scroll" id="tenantTableScroll" data-ui>
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Tenant</th>
+                <th>Suite</th>
+                <th class="num">RSF</th>
+                <th class="num">Pro-Rata</th>
+                <th class="num">Proration</th>
+                <th class="num">Cap Savings</th>
+                <th class="num">Final Obligation</th>
+                <th class="num">Est. Paid</th>
+                <th class="num" id="matrixLastColHeader">Net True-Up</th>
+                <th>Preview</th>
+              </tr>
+            </thead>
+            <tbody id="tenantTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="statement-preview" id="statementPreviewBox">
+          <div class="statement-preview-head">
+            <strong id="previewTitle">Free Single-Tenant Statement Preview</strong>
+            <button type="button" class="ui-btn" id="btnPrintFreePreview">Open Free Single Statement Preview</button>
+          </div>
+          <div class="statement-grid" id="previewStatsGrid"></div>
+        </div>
+      </div>
+
+      <!-- Row 6: Post-Proof Export & Activation Bar -->
+      <div class="export-bar" id="exportBar">
+        <div>
+          <h3 class="export-status-title" id="exportStatusTitle">Free Audit Proof Complete. Export Full Deliverables.</h3>
+          <p class="export-status-note" id="exportStatusNote">Generate the 4-tab formula-linked Excel workbook (62 live formulas) and formal printable dispute letter or batch tenant statements.</p>
+        </div>
+        <div class="export-actions" data-ui>
+          <button type="button" class="btn-light" id="btnDownloadXlsx">Download 4-Tab .xlsx Workbook</button>
+          <button type="button" class="btn-outline-light" id="btnExportLetter">Print Dispute Letter / Batch Statements</button>
+          <button type="button" class="btn-primary" id="btnOpenActivation">Activate Pass ($49 / $79)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HOW IT AUDITS ("One-size name columns") -->
+  <section class="capabilities-section" id="how-it-audits">
+    <div class="container">
+      <div class="capabilities-head reveal-el">
+        <h2 class="section-heading-md">How It Audits</h2>
+      </div>
+
+      <div class="cap-columns">
+        <div class="cap-col-1 reveal-el">
+          <h3 class="cap-group-title">Landlord GL Parsing</h3>
+          <ul class="cap-list">
+            <li><button type="button" class="cap-item-btn is-active" data-cap-desc="Detects multi-column QuickBooks Online Profit &amp; Loss by Class matrices and strips preamble totals automatically.">QuickBooks P&amp;L by Class</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Isolates Not Specified and Unclassified columns so unattributed corporate overhead never leaks into tenant pools.">Not Specified Leakage Flag</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Normalizes AppFolio, Buildium, and Xero general ledger CSVs or tab-separated spreadsheet pastes with debit-credit math.">AppFolio &amp; Buildium CSVs</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Screens descriptions for roof replacements, parking repaving, HVAC units, leasing commissions, and TI buildouts.">CapEx Keyword Screening</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Separates property taxes and insurance into fixed pools while keeping utilities and janitorial in variable pools.">Fixed vs. Variable Split</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Enforces contractual management and admin fee ceilings against eligible non-tax and non-insurance CAM.">Admin Fee Cap Enforcement</button></li>
+          </ul>
+          <p class="cap-mobile-summary">Automated GL ingestion with QuickBooks class isolation and CapEx screening.</p>
+        </div>
+
+        <div class="cap-col-2 reveal-el">
+          <h3 class="cap-group-title">Vacancy &amp; Cap Math</h3>
+          <ul class="cap-list">
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Applies target gross-up adjustments strictly to variable occupancy-sensitive expenses and leaves fixed costs flat.">Variable-Only Gross-Up</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Applies annual percentage ceilings against prior-year actual controllable CAM without carryovers.">Simple Annual Cap</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Tracks unused percentage headroom across lease years using linear cumulative multiplier ceilings.">Cumulative Carryover Cap</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Calculates compounded year-over-year controllable ceilings from base year per-square-foot baselines.">Compounding Cap Formula</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Computes exact day-count proration across leap and standard calendar years for mid-year move-ins.">Mid-Year Day Proration</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Credits contractual base year expense stops before calculating net tenant true-up or refund balances.">Base Year Stop Credits</button></li>
+          </ul>
+          <p class="cap-mobile-summary">Deterministic integer-cent gross-ups, 3-mode controllable caps, and day-count proration.</p>
+        </div>
+
+        <div class="cap-col-3 reveal-el">
+          <h3 class="cap-group-title">Tenant Overcharge Traps</h3>
+          <ul class="cap-list">
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Catches landlords dividing building expenses by currently leased square footage instead of total building GLA.">Leased-Only Denominator Trap</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Quantifies dollar overcharges caused when landlords illegally gross up fixed property taxes or building insurance.">Illegal Fixed-Cost Gross-Up</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Decomposes the gap between landlord invoice totals and audited obligations down to the exact penny.">Exact Overcharge Waterfall</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Generates a formal printable objection letter listing every lease breach and requested adjustment.">Dispute Objection Notice</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Writes a native 4-tab OpenXML Excel file with 62 cross-sheet formulas requiring zero server round-trips.">62-Formula Excel Export</button></li>
+            <li><button type="button" class="cap-item-btn" data-cap-desc="Runs entirely inside browser memory under strict Content Security Policy with zero external transmission.">Local CSP Sandbox</button></li>
+          </ul>
+          <p class="cap-mobile-summary">Line-by-line tenant overcharge waterfall, dispute notice, and 62-formula workbook export.</p>
+        </div>
+
+        <div class="cap-col-detail">
+          <p class="cap-detail-text" id="capDetailText">Detects multi-column QuickBooks Online Profit &amp; Loss by Class matrices and strips preamble totals automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. QUIET FIGURE LINES -->
+  <section class="stats-section" id="proof-metrics">
+    <div class="container">
+      <div class="stats-layout">
+        <div class="stats-list-col reveal-el">
+          <div class="stats-heading-wrap">
+            <h2 class="section-heading-md">Verified Ledger Arithmetic</h2>
+          </div>
+          <dl class="figure-list">
+            <div class="figure-row">
+              <dt class="figure-num">$10,321.10</dt>
+              <dd class="figure-copy">Disputable overcharge caught in the built-in Harbor Dental Suite 104 audit scenario across CapEx, fixed gross-up, and denominator inflation.</dd>
+            </div>
+            <div class="figure-row">
+              <dt class="figure-num">62</dt>
+              <dd class="figure-copy">Cross-sheet Excel formulas linking Executive Summary, GL Audit, Gross-Up Schedule, and Tenant True-Up Matrix.</dd>
+            </div>
+            <div class="figure-row">
+              <dt class="figure-num">0 Bytes</dt>
+              <dd class="figure-copy">Financial data transmitted to external servers, enforced directly by browser CSP connect-src none.</dd>
+            </div>
+            <div class="figure-row">
+              <dt class="figure-num">$79</dt>
+              <dd class="figure-copy">One-time Landlord Building Pass compared against $99 to $299 monthly per-property commercial reconciliation software.</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="stats-photo-col reveal-el">
+          <img src="images/arch_square.jpg" width="800" height="800" alt="Tall pointed vaults and pale columns of an architectural interior" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRICING -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="pricing-head">
+        <h2 class="section-heading-lg">One-Time Passes</h2>
+        <p class="pricing-lead">Run unlimited free interactive audits and inspect one tenant statement before paying a cent. Activate once when you need full Excel formulas and batch documents.</p>
+      </div>
+
+      <div class="pricing-split">
+        <div class="tier-panel tier-light reveal-el">
+          <div>
+            <h3 class="tier-title">Tenant Audit Pass</h3>
+            <p class="tier-price num">$49</p>
+            <p class="tier-sub">One-time payment · zero subscription</p>
+            <ul class="tier-list">
+              <li>Full landlord CAM bill vs. lease math overcharge waterfall</li>
+              <li>4-tab formula-linked Excel workbook (62 formulas)</li>
+              <li>Printable Formal CAM Audit Dispute Objection Letter</li>
+              <li>Denominator trap and illegal fixed gross-up quantification</li>
+              <li>100% offline browser execution with zero expiration</li>
+            </ul>
+          </div>
+          <div>
+            <button type="button" class="ui-btn ui-btn-dark" id="btnPricingTenant">Activate Tenant Pass ($49)</button>
+          </div>
+        </div>
+
+        <div class="tier-panel tier-dark reveal-el">
+          <div>
+            <h3 class="tier-title">Landlord Building Pass</h3>
+            <p class="tier-price num">$79</p>
+            <p class="tier-sub">One-time payment · unlimited buildings</p>
+            <ul class="tier-list">
+              <li>Unlimited properties, buildings, and multi-tenant rent rolls</li>
+              <li>QuickBooks P&amp;L by Class "Not Specified" leakage scanner</li>
+              <li>Simple, cumulative, and compounding controllable CAM caps</li>
+              <li>Batch printable HTML Tenant Reconciliation Statements</li>
+              <li>4-tab formula-linked Excel workbook ready for CPA review</li>
+            </ul>
+          </div>
+          <div>
+            <button type="button" class="btn-primary" id="btnPricingLandlord">Activate Landlord Pass ($79)</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="tier-compare">Compare against commercial suites like Stratafolio ($99+/mo), Plazee ($149+/mo), or manual spreadsheet errors that routinely leak $3,000 to $12,000 per reconciliation year.</p>
+    </div>
+  </section>
+
+  <!-- 7. GUIDES -->
+  <section class="guides-section" id="guides">
+    <div class="container">
+      <div class="guides-head">
+        <h2 class="section-heading-lg">CAM Reconciliation Guides</h2>
+        <p class="pricing-lead">Technical references covering QuickBooks P&amp;L classes, vacancy gross-up rules, controllable caps, and tenant audit checklists.</p>
+      </div>
+
+      <div class="guides-grid">
+        <a class="guide-link-item reveal-el" href="guides/quickbooks-online-cam-reconciliation-pnl-by-class.html">
+          <span class="guide-link-title">QuickBooks Online CAM Reconciliation (P&amp;L by Class)</span>
+          <span class="guide-link-desc">How to catch Not Specified leakage and map QBO expense accounts cleanly into recoverable CAM pools.</span>
+        </a>
+        <a class="guide-link-item reveal-el" href="guides/cam-vacancy-gross-up-calculator-fixed-vs-variable.html">
+          <span class="guide-link-title">Vacancy Gross-Up: Fixed vs. Variable Rules</span>
+          <span class="guide-link-desc">Why utilities and janitorial gross up to target occupancy while taxes and insurance stay strictly unadjusted.</span>
+        </a>
+        <a class="guide-link-item reveal-el" href="guides/cumulative-vs-compounded-cam-cap-formula-excel.html">
+          <span class="guide-link-title">Cumulative vs. Compounded CAM Caps in Excel</span>
+          <span class="guide-link-desc">Exact lease math separating simple, cumulative carryover, and compounding controllable expense caps.</span>
+        </a>
+        <a class="guide-link-item reveal-el" href="guides/commercial-tenant-cam-audit-checklist-overcharges.html">
+          <span class="guide-link-title">Commercial Tenant CAM Audit Checklist</span>
+          <span class="guide-link-desc">Seven recurring overcharges including leased-only denominator traps, CapEx roof replacements, and admin fee caps.</span>
+        </a>
+        <a class="guide-link-item reveal-el" href="guides/appfolio-buildium-xero-gl-csv-to-nnn-true-up.html">
+          <span class="guide-link-title">AppFolio, Buildium &amp; Xero CSV to NNN True-Up</span>
+          <span class="guide-link-desc">Converting raw general ledger exports and spreadsheet copies into verifiable tenant reconciliation statements.</span>
+        </a>
+        <a class="guide-link-item reveal-el" href="guides/stratafolio-plazee-alternative-one-time-cam-tool.html">
+          <span class="guide-link-title">One-Time CAM Tool vs. Monthly SaaS Suites</span>
+          <span class="guide-link-desc">When an offline browser audit engine beats recurring per-building subscriptions like Stratafolio and Plazee.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. INVERSE MONUMENT FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-monument" aria-hidden="true">CAMTRUEUP</div>
+
+      <div class="footer-mid">
+        <div class="footer-contact">
+          <a class="footer-email" href="mailto:pureporestudio@gmail.com">pureporestudio@gmail.com</a>
+          <p class="footer-tag">ClearDesk Tools · Browser-local commercial NNN CAM reconciliation and tenant overcharge workstation.</p>
+        </div>
+
+        <div class="footer-links-col-1">
+          <a href="#workspace">Audit Workspace</a>
+          <a href="#how-it-audits">How It Audits</a>
+          <a href="#pricing">Pricing</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+
+        <div class="footer-links-col-2">
+          <a href="guides/quickbooks-online-cam-reconciliation-pnl-by-class.html">QBO P&amp;L Guide</a>
+          <a href="guides/cam-vacancy-gross-up-calculator-fixed-vs-variable.html">Vacancy Gross-Up Guide</a>
+          <a href="guides/cumulative-vs-compounded-cam-cap-formula-excel.html">CAM Cap Formula Guide</a>
+          <a href="guides/commercial-tenant-cam-audit-checklist-overcharges.html">Tenant Audit Checklist</a>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>Accounting spreadsheet utility; not legal or CPA attestation advice. Photographs by Carl Nenzen Loven, Mika Ruusunen, Matthew Wiebe, Roman Kraft, Todd Quackenbush, and Jeff Sheldon.</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LICENSE & ACTIVATION MODAL -->
+  <div class="modal-backdrop" id="licenseModal" hidden role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
+    <div class="modal-dialog" data-ui>
+      <div class="modal-head">
+        <h3 class="modal-title" id="licenseModalTitle">Activate CAMTrueUp Export Pass</h3>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Close activation modal">Close</button>
+      </div>
+      <p class="modal-copy" id="modalCopyText">Your audit preview is free. Activate a one-time Tenant Audit Pass ($49) or Landlord Building Pass ($79) to export the 4-tab 62-formula Excel workbook and printable dispute or batch statements.</p>
+
+      <div class="modal-checkout-row" id="modalCheckoutLinks"></div>
+
+      <form id="licenseForm">
+        <label class="paste-label" for="licenseKeyInput">Enter Polar License Key (CTU-TEN-... or CTU-LLD-...)</label>
+        <div class="modal-input-row">
+          <input type="text" id="licenseKeyInput" placeholder="CTU-TEN-..." autocomplete="off" spellcheck="false" />
+          <button type="submit" class="ui-btn ui-btn-accent">Activate Key</button>
+        </div>
+        <p class="modal-feedback" id="licenseFeedback" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

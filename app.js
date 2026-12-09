@@ -949,6 +949,11 @@ function init() {
   } else {
     loadModePreset('landlord');
   }
+  if (params.get('unlocked') === '1' || params.get('checkout_id')) {
+    openLicenseModal('activate');
+    dom.licenseFeedback.textContent = 'Payment confirmed via Polar.sh! Paste the CTU-TEN- or CTU-LLD- license key from your Polar receipt email above to unlock 62-formula Excel & batch exports.';
+    dom.licenseFeedback.classList.add('is-ok');
+  }
 }
 
 init();

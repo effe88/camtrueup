@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>How to Dispute Commercial CAM Charges Before Your 30–120 Day Lease Audit Window Expires | CAMTrueUp</title>
+  <meta name="description" content="Exact 6-step commercial CAM dispute workflow—GL backup request, GLA denominator check, CapEx/ownership scrub, fixed vs variable gross-up, cap math, and itemized objection table—with Harbor Dental ($10,321.10) &amp; Northside Orthopedics ($13,856.28) proof." />
+  <link rel="canonical" href="https://effe88.github.io/camtrueup/guides/how-to-dispute-commercial-cam-charges-overcharge.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Dispute Commercial CAM Charges Before Your 30–120 Day Lease Audit Window Expires | CAMTrueUp" />
+  <meta property="og:description" content="Exact 6-step commercial CAM dispute workflow—GL backup request, GLA denominator check, CapEx/ownership scrub, fixed vs variable gross-up, cap math, and itemized objection table—with Harbor Dental ($10,321.10) &amp; Northside Orthopedics ($13,856.28) proof." />
+  <meta property="og:url" content="https://effe88.github.io/camtrueup/guides/how-to-dispute-commercial-cam-charges-overcharge.html" />
+  <meta property="og:site_name" content="CAMTrueUp" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="How to Dispute Commercial CAM Charges Before Your 30–120 Day Lease Audit Window Expires | CAMTrueUp" />
+  <meta name="twitter:description" content="Exact 6-step commercial CAM dispute workflow—GL backup request, GLA denominator check, CapEx/ownership scrub, fixed vs variable gross-up, cap math, and itemized objection table—with Harbor Dental ($10,321.10) &amp; Northside Orthopedics ($13,856.28) proof." />
+  <link rel="stylesheet" href="../fonts.css" />
+  <style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f2f2f2;
+    --surface-alt: #fafafa;
+    --ink: #0a0a0a;
+    --muted: #595959;
+    --accent: #d92b21;
+    --accent-dark: #b32018;
+    --border: #d4d4d4;
+    --rule: #0a0a0a;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-dark); }
+
+  /* Top Architectural Header */
+  .site-header {
+    border-bottom: 2px solid var(--rule);
+    background: var(--bg);
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .brand-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    margin-right: 2px;
+  }
+  .brand-tag {
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .header-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-link {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    white-space: nowrap;
+  }
+  .nav-link:hover { border-color: var(--ink); color: var(--ink); }
+  .nav-link.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .nav-link.primary:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #ffffff;
+  }
+  .nav-link.dark {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+  }
+  .nav-link.dark:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Main Monograph Layout */
+  .page-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 44px 24px 80px;
+  }
+  .breadcrumb {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .breadcrumb a { color: var(--muted); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--accent); text-decoration: underline; }
+  .eyebrow {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    letter-spacing: -0.02em;
+    line-height: 0.94;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+    color: var(--ink);
+  }
+  .lead {
+    font-size: 21px;
+    line-height: 1.48;
+    color: #222222;
+    margin: 0 0 22px;
+    max-width: 72ch;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+    font-size: 15.5px;
+    color: var(--muted);
+  }
+  .meta-strip strong { color: var(--ink); font-weight: 600; }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin: 28px 0 36px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border-top: 3px solid var(--ink);
+    padding: 16px 18px;
+  }
+  .kpi-card.alert {
+    border-top-color: var(--accent);
+  }
+  .kpi-label {
+    font-size: 14.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .kpi-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .kpi-card.alert .kpi-val { color: var(--accent); }
+  .kpi-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  /* Headings & Prose */
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+    text-transform: uppercase;
+    margin: 44px 0 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    color: var(--ink);
+  }
+  h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin: 28px 0 10px;
+    color: var(--ink);
+  }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+
+  /* Callouts & Formula Blocks */
+  .callout {
+    background: var(--surface);
+    border-left: 4px solid var(--accent);
+    padding: 18px 20px;
+    margin: 24px 0;
+  }
+  .callout-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 21px;
+    letter-spacing: 0.03em;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .callout p:last-child { margin-bottom: 0; }
+
+  code {
+    background: var(--surface);
+    padding: 2px 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+    border: 1px solid #e0e0e0;
+    overflow-wrap: anywhere;
+  }
+  pre {
+    background: #0a0a0a;
+    color: #f5f5f5;
+    padding: 16px 18px;
+    overflow-x: auto;
+    max-width: 100%;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin: 18px 0 24px;
+    border-left: 4px solid var(--accent);
+  }
+  pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  /* Proof Tables */
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 22px 0 28px;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.5px;
+    line-height: 1.4;
+    min-width: 560px;
+  }
+  thead th {
+    background: var(--ink);
+    color: #ffffff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16.5px;
+    letter-spacing: 0.05em;
+    font-weight: 400;
+    text-align: left;
+    padding: 10px 12px;
+    vertical-align: bottom;
+  }
+  tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: var(--surface-alt); }
+  tbody tr.row-total td {
+    background: var(--surface);
+    border-top: 2px solid var(--rule);
+    border-bottom: 2px solid var(--rule);
+    font-weight: 600;
+  }
+  tbody tr.row-flag td {
+    background: #fff5f4;
+  }
+  th.num, td.num, .tabular {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .badge {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border: 1px solid var(--ink);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .badge.red {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .badge.dark {
+    background: var(--ink);
+    color: #ffffff;
+  }
+
+  /* Action Banner */
+  .cta-panel {
+    background: var(--surface);
+    border: 2px solid var(--rule);
+    padding: 26px 24px;
+    margin: 40px 0;
+  }
+  .cta-panel h3 { margin-top: 0; font-size: 28px; }
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .btn {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    padding: 11px 20px;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .btn:hover {
+    background: var(--ink);
+    color: #ffffff;
+  }
+  .btn-red {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .btn-red:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #ffffff;
+  }
+  .btn-dark {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
+  }
+  .btn-dark:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* FAQ Section */
+  .faq-list { margin: 20px 0 36px; }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+  .faq-q {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.01em;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .faq-a { margin: 0; color: #222222; }
+
+  /* Related Guides Index */
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .related-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--ink);
+    padding: 15px 16px;
+  }
+  .related-card:hover {
+    border-color: var(--ink);
+    border-top-color: var(--accent);
+  }
+  .related-kicker {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.07em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .related-title {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  /* Inverse Black Footer */
+  .site-footer {
+    background: #0a0a0a;
+    color: #ffffff;
+    border-top: 4px solid var(--accent);
+    padding: 40px 24px 48px;
+    margin-top: 48px;
+  }
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+  }
+  .footer-note {
+    font-size: 16px;
+    color: #d4d4d4;
+    max-width: 56ch;
+    margin: 0 0 8px;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 16.5px;
+  }
+  .footer-links a { color: #ffffff; text-decoration: underline; }
+  .footer-links a:hover { color: #ff7b73; }
+
+  @media (max-width: 640px) {
+    body { font-size: 17.5px; }
+    .header-inner { padding: 14px 16px; }
+    .page-wrap { padding: 28px 16px 56px; }
+    .nav-link { font-size: 15.5px; padding: 7px 10px; }
+    .cta-panel { padding: 20px 16px; }
+  }
+</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What if my lease only gives 30 days to dispute CAM charges and the landlord stalls on sending the GL?","acceptedAnswer":{"@type":"Answer","text":"Send a short written notice before day 30 explicitly objecting to the statement pending delivery of the itemized General Ledger, occupancy log, and CapEx backup. Never let the contractual window expire silently while waiting for a reply."}},{"@type":"Question","name":"How much does a commercial tenant need to save for a CAM audit to pay off?","acceptedAnswer":{"@type":"Answer","text":"Traditional contingency-fee CAM audit firms often charge 35%–50% of recovered savings and require multi-thousand-dollar minimum invoices. An offline spreadsheet audit in CAMTrueUp ($49 one-time pass) pays for itself on virtually any single CapEx, denominator, or gross-up catch."}},{"@type":"Question","name":"Can I verify CAMTrueUp does not upload my lease numbers or landlord ledger?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open Chrome DevTools -> Network tab while running either the web workspace or the Chrome Extension: the strict connect-src none Content-Security-Policy blocks every outbound network call."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CAMTrueUp","applicationCategory":"BusinessApplication","operatingSystem":"Web Browser, Chrome Extension","url":"https://effe88.github.io/camtrueup","mainEntityOfPage":"https://effe88.github.io/camtrueup/guides/how-to-dispute-commercial-cam-charges-overcharge.html","description":"100% offline commercial real estate NNN CAM reconciliation and tenant overcharge audit calculator generating formula-linked 4-tab Excel (.xlsx) workbooks.","offers":[{"@type":"Offer","name":"Tenant Audit Pass","price":"49.00","priceCurrency":"USD"},{"@type":"Offer","name":"Landlord Building Pass","price":"79.00","priceCurrency":"USD"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>CAMTRUEUP</span>
+        <span class="brand-tag">Offline NNN Reconciliation Engine</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">App Home</a>
+        <a class="nav-link" href="https://chromewebstore.google.com/detail/gabapemafkkchdgkajbphldamjkongco" target="_blank" rel="noopener noreferrer">Chrome Extension</a>
+        <a class="nav-link dark" href="../index.html?demo=landlord">Run Landlord Sample</a>
+        <a class="nav-link primary" href="../index.html?demo=tenant">Run Tenant Overcharge Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="breadcrumb">
+      <a href="../index.html">CAMTrueUp</a> &rsaquo; <a href="#more-guides">CRE CAM Guides</a> &rsaquo; <span>Step-by-Step Dispute Workflow</span>
+    </div>
+
+    <div class="eyebrow">Step-by-Step Dispute Workflow &middot; 7 min read</div>
+    <h1>How to Dispute Commercial CAM Charges Before Your 30–120 Day Lease Audit Window Expires</h1>
+    <p class="lead">Exact 6-step commercial CAM dispute workflow—GL backup request, GLA denominator check, CapEx/ownership scrub, fixed vs variable gross-up, cap math, and itemized objection table—with Harbor Dental ($10,321.10) &amp; Northside Orthopedics ($13,856.28) proof.</p>
+
+    <div class="meta-strip">
+      <span><strong>For:</strong> Commercial Tenants, Medical/Dental Practices &amp; Multi-Site Operators</span>
+      <span><strong>Updated:</strong> December 9, 2026</span>
+      <span><strong>Security:</strong> 100% Browser RAM (<code>connect-src 'none'</code>)</span>
+    </div>
+
+    <section class="kpi-grid" aria-label="Key financial metrics">
+      
+      <div class="kpi-card alert">
+        <div class="kpi-label">Northside Orthopedics Audit</div>
+        <div class="kpi-val">$13,856.28</div>
+        <div class="kpi-sub">29.4% over ($47,051.28 -&gt; $33,195)</div>
+      </div>
+
+      <div class="kpi-card alert">
+        <div class="kpi-label">Harbor Dental Audit</div>
+        <div class="kpi-val">$10,321.10</div>
+        <div class="kpi-sub">31.5% over ($32,738.10 -&gt; $22,417)</div>
+      </div>
+
+      <div class="kpi-card alert">
+        <div class="kpi-label">Typical Contractual Window</div>
+        <div class="kpi-val">30–120 DAYS</div>
+        <div class="kpi-sub">Silent expiration waives audit rights</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Offline Audit Speed</div>
+        <div class="kpi-val">&lt; 5 MIN</div>
+        <div class="kpi-sub">CSV drop -&gt; 4-tab .xlsx + letter</div>
+      </div>
+    </section>
+
+    <article>
+      
+      <p>Most commercial NNN leases contain a strict <strong>30-to-120-day audit window</strong> starting on the date the landlord delivers the annual CAM reconciliation statement. If you pay the invoice without a written objection—or miss the deadline waiting for property management to answer an informal email—many leases deem the statement <em>conclusive and binding</em>.</p>
+      <p>Follow this exact 6-step workflow to preserve your rights, isolate every mathematical error, and present an itemized adjustment table that landlords take seriously.</p>
+
+      <h2>1. The 6-Step Commercial CAM Dispute Workflow</h2>
+      <ol>
+        <li><strong>Request Itemized GL Backup &amp; Preserve Your Clock:</strong> Never audit from a 4-line summary invoice. Immediately send a short written notice requesting the line-item General Ledger export (CSV/Excel), building occupancy percentage, and invoice detail for any capital or management lines—explicitly reserving your lease audit window.</li>
+        <li><strong>Verify Total Building GLA Denominator vs. Leased Area:</strong> Divide your Suite RSF by Total Building GLA from your lease. If your billed share jumps during high-vacancy years, the landlord shrunk the denominator to <em>leased</em> square footage (<code>DENOMINATOR_TRAP</code>).</li>
+        <li><strong>Flag Excluded CapEx &amp; Ownership Costs:</strong> Scan every account for roof replacements, parking lot repaving, chiller/HVAC replacements, broker leasing commissions, tenant improvements, debt service, depreciation, and LLC legal/tax fees.</li>
+        <li><strong>Verify Fixed vs. Variable Vacancy Gross-Up:</strong> Confirm the gross-up factor (e.g., <code>95% &divide; Actual Occupancy %</code>) was applied <em>only</em> to usage-sensitive utilities and janitorial—never to real estate taxes or master insurance (<code>ILLEGAL_FIXED_GROSS_UP</code>).</li>
+        <li><strong>Verify Cumulative vs. Compounding Cap &amp; Admin Fee Math:</strong> Recompute your Controllable CAM ceiling using your lease's exact wording (Simple YoY vs. Cumulative vs. Compounding) and verify that management/admin fees are capped against eligible non-tax/insurance CAM if specified.</li>
+        <li><strong>Send Your Itemized Calculation Table Before the Deadline:</strong> Deliver a concise written objection attaching the line-by-line variance table and tendering any undisputed net true-up balance before the audit window closes.</li>
+      </ol>
+
+      <h2>2. Two Modeled Proof Cases: Harbor Dental ($10,321.10) &amp; Northside Orthopedics ($13,856.28)</h2>
+      <p>Both modeled audits below come directly from CAMTrueUp's deterministic integer-cent engine—showing how just two or three silent spreadsheet errors inflate commercial healthcare and retail CAM bills by 29%–31%:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Audit Variance</th>
+              <th>Harbor Dental (Suite 104 · 84% Occ.)</th>
+              <th class="num">Harbor</th>
+              <th>Northside Ortho (Suite 300 · 78% Occ.)</th>
+              <th class="num">Northside</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-flag">
+              <td><span class="badge red">DENOMINATOR_TRAP</span></td>
+              <td>Billed <code>11.9048%</code> (4,200 / 35,280 leased) instead of <code>10.0000%</code> GLA</td>
+              <td class="num">$4,347.62</td>
+              <td>Billed <code>12.8205%</code> (6,500 / 50,700 leased) instead of <code>10.0000%</code> GLA</td>
+              <td class="num">$9,730.77</td>
+            </tr>
+            <tr class="row-flag">
+              <td><span class="badge red">EXCLUDED_CAPEX</span></td>
+              <td><code>$28,500.00</code> North Wing TPO roof replacement billed at 11.9048%</td>
+              <td class="num">$3,392.86</td>
+              <td><code>$22,000.00</code> central plant chiller replacement billed at 12.8205%</td>
+              <td class="num">$2,820.51</td>
+            </tr>
+            <tr class="row-flag">
+              <td><span class="badge red">ILLEGAL_FIXED_GROSS_UP</span></td>
+              <td><code>$92,400.00</code> Tax &amp; Insurance grossed 84% &rarr; 95% (+<code>$12,100.00</code>)</td>
+              <td class="num">$1,440.48</td>
+              <td>Not applied in this lease ($0.00)</td>
+              <td class="num">$0.00</td>
+            </tr>
+            <tr class="row-flag">
+              <td><span class="badge red">ADMIN_FEE_CAP_BREACH</span></td>
+              <td><code>$18,500.00</code> Mgmt fee vs. 10% cap (<code>$12,350.00</code> allowed)</td>
+              <td class="num">$732.14</td>
+              <td><code>$14,000.00</code> Mgmt fee within 10% cap ($0.00 excess)</td>
+              <td class="num">$0.00</td>
+            </tr>
+            <tr class="row-flag">
+              <td><span class="badge red">CONTROLLABLE_CAP_BREACH</span></td>
+              <td>5% simple cap over <code>$1.20/RSF</code> (<code>$5,292.00</code> ceiling vs. <code>$5,700.00</code>)</td>
+              <td class="num">$408.00</td>
+              <td>3% simple cap over <code>$1.00/RSF</code> (<code>$6,695.00</code> ceiling vs. <code>$8,000.00</code>)</td>
+              <td class="num">$1,305.00</td>
+            </tr>
+            <tr class="row-total">
+              <td>Total Billed vs. Audited</td>
+              <td><code>$32,738.10</code> billed &rarr; <code>$22,417.00</code> true obligation</td>
+              <td class="num">$10,321.10 (31.5%)</td>
+              <td><code>$47,051.28</code> billed &rarr; <code>$33,195.00</code> true obligation</td>
+              <td class="num">$13,856.28 (29.4%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Notice How Paying Without Auditing Costs 40× More Than Software</div>
+        <p>Harbor Dental paid <code>$21,800.00</code> in monthly estimates. Satisfying the landlord's un-audited invoice would have required writing an extra <strong>$10,938.10</strong> check—whereas the audited balance due is just <strong>$617.00</strong>. Download the raw bill (<a href="../samples/harbor_dental_landlord_cam_bill_2026.csv" download><code>harbor_dental_landlord_cam_bill_2026.csv</code></a>) to trace every cent yourself.</p>
+      </div>
+
+      <h2>3. Audit Your Landlord Invoice Offline in Under 5 Minutes</h2>
+      <p>Load <a href="../samples/harbor_dental_landlord_cam_bill_2026.csv" download>harbor_dental_landlord_cam_bill_2026.csv</a> or paste your landlord's Excel/CSV export into <a href="../index.html?demo=tenant">CAMTrueUp Tenant Audit Mode</a>—or install our <a href="https://chromewebstore.google.com/detail/gabapemafkkchdgkajbphldamjkongco" target="_blank" rel="noopener noreferrer">Chrome Web Store Extension</a>—to generate your itemized dispute table, 4-tab <code>.xlsx</code> workbook, and objection letter strictly inside browser memory (<code>connect-src 'none'</code>).</p>
+    
+    </article>
+
+    <section class="cta-panel" aria-label="Run CAMTrueUp offline calculator">
+      <h3>Verify Your Own Numbers in Browser RAM (Zero Cloud Uploads)</h3>
+      <p>Drop a QuickBooks Online P&amp;L by Class CSV, AppFolio/Buildium/Xero general ledger, or landlord CAM invoice into CAMTrueUp. Export a formula-linked 4-tab <code>.xlsx</code> workbook and printable tenant statement or dispute letter in seconds.</p>
+      <div class="cta-actions">
+        <a class="btn btn-dark" href="../index.html?demo=landlord">Run Landlord Sample</a>
+        <a class="btn btn-red" href="../index.html?demo=tenant">Run Tenant Overcharge Audit</a>
+        <a class="btn" href="https://chromewebstore.google.com/detail/gabapemafkkchdgkajbphldamjkongco" target="_blank" rel="noopener noreferrer">Chrome Extension</a>
+      </div>
+    </section>
+
+    <section aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        
+      <div class="faq-item">
+        <div class="faq-q">What if my lease only gives 30 days to dispute CAM charges and the landlord stalls on sending the GL?</div>
+        <p class="faq-a">Send a short written notice before day 30 explicitly objecting to the statement pending delivery of the itemized General Ledger, occupancy log, and CapEx backup. Never let the contractual window expire silently while waiting for a reply.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How much does a commercial tenant need to save for a CAM audit to pay off?</div>
+        <p class="faq-a">Traditional contingency-fee CAM audit firms often charge 35%–50% of recovered savings and require multi-thousand-dollar minimum invoices. An offline spreadsheet audit in CAMTrueUp ($49 one-time pass) pays for itself on virtually any single CapEx, denominator, or gross-up catch.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Can I verify CAMTrueUp does not upload my lease numbers or landlord ledger?</div>
+        <p class="faq-a">Yes. Open Chrome DevTools -&gt; Network tab while running either the web workspace or the Chrome Extension: the strict connect-src none Content-Security-Policy blocks every outbound network call.</p>
+      </div>
+      </div>
+    </section>
+
+    <section id="more-guides" aria-label="More CRE CAM guides">
+      <h2>More 2026–2027 CRE CAM &amp; NNN Guides</h2>
+      <div class="related-grid">
+        
+      <a class="related-card" href="quickbooks-online-cam-reconciliation-pnl-by-class.html">
+        <div class="related-kicker">QBO Landlord Workflow</div>
+        <div class="related-title">Export QuickBooks Online P&amp;L by Class for CAM Reconciliation</div>
+      </a>
+
+      <a class="related-card" href="cam-vacancy-gross-up-calculator-fixed-vs-variable.html">
+        <div class="related-kicker">Occupancy Adjustment Math</div>
+        <div class="related-title">CRE CAM Vacancy Gross-Up Formula: 95% &amp; Variable vs. Fixed</div>
+      </a>
+
+      <a class="related-card" href="cumulative-vs-compounded-cam-cap-formula-excel.html">
+        <div class="related-kicker">Controllable CAM Caps</div>
+        <div class="related-title">Simple vs. Cumulative vs. Compounding CAM Cap Formulas</div>
+      </a>
+
+      <a class="related-card" href="commercial-tenant-cam-audit-checklist-overcharges.html">
+        <div class="related-kicker">Tenant Audit Playbook</div>
+        <div class="related-title">Commercial Tenant CAM Audit Checklist: 5 Overcharges</div>
+      </a>
+
+      <a class="related-card" href="appfolio-buildium-xero-gl-csv-to-nnn-true-up.html">
+        <div class="related-kicker">Multi-Ledger &amp; Proration</div>
+        <div class="related-title">AppFolio, Buildium &amp; Xero GL CSV to NNN True-Up Statements</div>
+      </a>
+
+      <a class="related-card" href="stratafolio-plazee-alternative-one-time-cam-tool.html">
+        <div class="related-kicker">Software Comparison (2026–2027)</div>
+        <div class="related-title">Sub-$100 Offline Alternative to STRATAFOLIO &amp; Plazee</div>
+      </a>
+
+      <a class="related-card" href="commercial-cam-reconciliation-letter-template.html">
+        <div class="related-kicker">Templates &amp; Letters (2026–2027)</div>
+        <div class="related-title">CAM Reconciliation Statement &amp; Tenant Objection Letter Templates</div>
+      </a>
+
+      <a class="related-card" href="what-expenses-are-excluded-from-cam-charges-capex-list.html">
+        <div class="related-kicker">CapEx &amp; NNN Exclusions</div>
+        <div class="related-title">Excluded CAM Expenses: Complete CapEx &amp; Non-Recoverable List</div>
+      </a>
+
+      <a class="related-card" href="cre-cam-overcharge-benchmark-study.html">
+        <div class="related-kicker">Empirical Benchmark Study</div>
+        <div class="related-title">2026 CRE CAM Overcharge Benchmark (5 Modeled Leases &amp; Raw CSVs)</div>
+      </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">CAMTRUEUP &middot; CLEARDESK TOOLS</div>
+        <p class="footer-note">Accounting &amp; spreadsheet utility; not legal advice. Every calculation runs strictly inside local browser memory with zero outbound financial data transmission.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Workspace</a>
+        <a href="https://chromewebstore.google.com/detail/gabapemafkkchdgkajbphldamjkongco" target="_blank" rel="noopener noreferrer">Chrome Extension</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="mailto:pureporestudio@gmail.com">pureporestudio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

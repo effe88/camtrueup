@@ -2,6 +2,7 @@
 
 **Live Offline Web App:** https://effe88.github.io/camtrueup/  
 **Live Chrome Web Store Extension (0 Permissions):** https://chromewebstore.google.com/detail/gabapemafkkchdgkajbphldamjkongco  
+**Verifiable 62-Formula `.xlsx` & Sample Ledger Release:** https://github.com/effe88/camtrueup/releases/tag/v1.0.0  
 **Privacy Policy (Strict `connect-src 'none'`):** https://effe88.github.io/camtrueup/privacy.html
 
 CAMTrueUp converts **QuickBooks Online (`Profit and Loss by Class`)**, **Xero**, **AppFolio**, **Buildium**, and **landlord CAM expense CSVs** into **formula-linked 4-tab `.xlsx` reconciliation workbooks**, printable **Tenant True-Up Statements**, and itemized **Tenant CAM Overcharge Audit Reports** — **100% locally in browser RAM with zero cloud uploads and zero accounting OAuth tokens.**

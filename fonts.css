@@ -1,3 +1,20 @@
+/* Metric-matched fallbacks to eliminate Slow-4G CLS (Emil Kowalski fix-layout-shift) */
+@font-face {
+  font-family: 'Bebas Neue Fallback';
+  src: local('Arial Narrow'), local('Arial');
+  size-adjust: 66%;
+  ascent-override: 136%;
+  descent-override: 38%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'EB Garamond Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 88%;
+  ascent-override: 108%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+}
 /* latin-ext */
 @font-face {
   font-family: 'Bebas Neue';

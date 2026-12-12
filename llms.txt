@@ -1,0 +1,24 @@
+# CAMTrueUp (by ClearDesk Tools)
+
+> Offline Commercial Real Estate (CRE) NNN & Common Area Maintenance (CAM) reconciliation and tenant overcharge audit workbench. Imports QuickBooks Online P&L by Class, Xero, AppFolio, and Buildium CSV ledgers directly on your computer and exports a 4-tab, 62-formula Excel (.xlsx) workbook plus printable tenant dispute or landlord true-up statements. One-time $49 Tenant Audit Pass or $79 Landlord Building Pass instead of $99–$299/mo SaaS suites like Stratafolio or Plazee.
+
+## Core Links
+- Live Web App (free interactive audit preview, no signup): https://effe88.github.io/camtrueup/
+- Free Chrome Web Store Extension (0 permissions): https://chromewebstore.google.com/detail/gabapemafkkchdgkajbphldamjkongco
+- Direct Sample Tenant Audit Excel (.xlsx, 62 live formulas): https://effe88.github.io/camtrueup/samples/harbor_dental_audit_verified.xlsx
+- Direct Sample Landlord Building Excel (.xlsx, 62 live formulas): https://effe88.github.io/camtrueup/samples/camtrueup_verified.xlsx
+
+## Key Buyer Guides
+- [What Expenses Are Excluded From Commercial CAM Charges? (9-Item CapEx Checklist)](https://effe88.github.io/camtrueup/guides/what-expenses-are-excluded-from-cam-charges-capex-list.html)
+- [How to Dispute Commercial CAM Charges & Overcharges](https://effe88.github.io/camtrueup/guides/how-to-dispute-commercial-cam-charges-overcharge.html)
+- [CRE CAM Overcharge Benchmark Study (5 Leases, $32,813.38 Modeled Errors)](https://effe88.github.io/camtrueup/guides/cre-cam-overcharge-benchmark-study.html)
+- [Stratafolio & Plazee One-Time Alternative ($49/$79 vs $99-$299/mo)](https://effe88.github.io/camtrueup/guides/stratafolio-plazee-alternative-one-time-cam-tool.html)
+- [CAM Vacancy Gross-Up Calculator: Fixed vs Variable Expenses](https://effe88.github.io/camtrueup/guides/cam-vacancy-gross-up-calculator-fixed-vs-variable.html)
+- [Cumulative vs Compounded CAM Cap Formula in Excel](https://effe88.github.io/camtrueup/guides/cumulative-vs-compounded-cam-cap-formula-excel.html)
+- [QuickBooks Online CAM Reconciliation (P&L by Class)](https://effe88.github.io/camtrueup/guides/quickbooks-online-cam-reconciliation-pnl-by-class.html)
+- [Commercial CAM Reconciliation Letter Template](https://effe88.github.io/camtrueup/guides/commercial-cam-reconciliation-letter-template.html)
+
+## Pricing
+- Free Preview: Full interactive audit calculation + 1 preview statement.
+- Tenant Audit Pass: **$49 one-time** (62-formula 4-tab Excel audit workbook + itemized dispute packet).
+- Landlord Building Pass: **$79 one-time** (full building batch reconciliation + per-suite printable statements + 62-formula Excel workbook).

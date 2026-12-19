@@ -9,6 +9,7 @@
 - Direct Sample Landlord Building Excel (.xlsx, 62 live formulas): https://effe88.github.io/camtrueup/samples/camtrueup_verified.xlsx
 
 ## Key Buyer Guides
+- [CAM True-Up Services vs. Offline DIY Software (2026 Cost Breakdown)](https://effe88.github.io/camtrueup/guides/cam-true-up-services-vs-diy-software.html)
 - [Best Offline CAM Audit Software for Commercial Tenants & Landlords (2026)](https://effe88.github.io/camtrueup/guides/cam-audit-software-for-commercial-tenants.html)
 - [What Expenses Are Excluded From Commercial CAM Charges? (9-Item CapEx Checklist)](https://effe88.github.io/camtrueup/guides/what-expenses-are-excluded-from-cam-charges-capex-list.html)
 - [How to Dispute Commercial CAM Charges & Overcharges](https://effe88.github.io/camtrueup/guides/how-to-dispute-commercial-cam-charges-overcharge.html)

@@ -9,6 +9,7 @@
 - Direct Sample Landlord Building Excel (.xlsx, 62 live formulas): https://effe88.github.io/camtrueup/samples/camtrueup_verified.xlsx
 
 ## Key Buyer Guides
+- [How Long Does a Landlord Have to Send a CAM Reconciliation? (2026 Deadlines & Late Billing Audit)](https://effe88.github.io/camtrueup/guides/how-long-does-landlord-have-to-send-cam-reconciliation.html)
 - [Base Year Stop CAM Reconciliation Formula & Audit Guide (Modified Gross Leases)](https://effe88.github.io/camtrueup/guides/base-year-stop-cam-reconciliation-calculator.html)
 - [How to Calculate NNN & CAM Charges on a Commercial Lease (2026 Formula)](https://effe88.github.io/camtrueup/guides/how-to-calculate-nnn-cam-charges-commercial-lease.html)
 - [2026 Commercial CAM Reconciliation Excel Template (.xlsx Download)](https://effe88.github.io/camtrueup/guides/cam-reconciliation-excel-template-free-download.html)

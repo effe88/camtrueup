@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>Base Year Stop CAM Reconciliation Formula &amp; Calculator (2026 Modified Gross Guide) | CAMTrueUp</title>
+  <meta name="description" content="Exact formula to calculate and audit a commercial lease Base Year Stop (Expense Stop) CAM reconciliation for office and medical tenants—including the 95% Base Year gross-up trap, exact Excel formulas, and free 62-formula .xlsx workbook." />
+  <link rel="canonical" href="https://effe88.github.io/camtrueup/guides/base-year-stop-cam-reconciliation-calculator.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Base Year Stop CAM Reconciliation Formula &amp; Calculator (2026 Modified Gross Guide) | CAMTrueUp" />
+  <meta property="og:description" content="Exact formula to calculate and audit a commercial lease Base Year Stop (Expense Stop) CAM reconciliation for office and medical tenants—including the 95% Base Year gross-up trap and Excel formulas." />
+  <meta property="og:url" content="https://effe88.github.io/camtrueup/guides/base-year-stop-cam-reconciliation-calculator.html" />
+  <meta property="og:site_name" content="CAMTrueUp" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Base Year Stop CAM Reconciliation Formula &amp; Calculator (2026 Modified Gross Guide) | CAMTrueUp" />
+  <meta name="twitter:description" content="Exact formula to calculate and audit a commercial lease Base Year Stop (Expense Stop) CAM reconciliation for office and medical tenants." />
+  <link rel="stylesheet" href="../fonts.css" />
+  <style>
+  :root {
+    --bg: #ffffff; --surface: #f2f2f2; --surface-alt: #fafafa; --ink: #0a0a0a;
+    --muted: #595959; --accent: #d92b21; --accent-dark: #b32018; --border: #d4d4d4; --rule: #0a0a0a;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif; font-size: 18.5px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-dark); }
+  .site-header { border-bottom: 2px solid var(--rule); background: var(--bg); }
+  .header-inner {
+    max-width: 1120px; margin: 0 auto; padding: 16px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .brand { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand-mark { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.02em; line-height: 1; }
+  .brand-dot { display: inline-block; width: 9px; height: 9px; background: var(--accent); margin-right: 2px; }
+  .brand-tag { font-size: 14px; color: var(--muted); letter-spacing: 0.02em; }
+  .header-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .nav-link {
+    font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 0.05em;
+    text-decoration: none; color: var(--ink); padding: 8px 13px; border: 1px solid var(--border);
+    background: var(--bg); white-space: nowrap;
+  }
+  .nav-link:hover { border-color: var(--ink); color: var(--ink); }
+  .nav-link.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .nav-link.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .nav-link.dark { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+  .nav-link.dark:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .page-wrap { max-width: 920px; margin: 0 auto; padding: 44px 24px 80px; }
+  .breadcrumb { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
+  .breadcrumb a { color: var(--muted); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--accent); text-decoration: underline; }
+  .eyebrow {
+    font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 0.09em;
+    color: var(--accent); text-transform: uppercase; margin: 0 0 8px;
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.6rem, 6vw, 4.4rem);
+    letter-spacing: -0.02em; line-height: 0.94; text-transform: uppercase; margin: 0 0 18px; color: var(--ink);
+  }
+  .lead { font-size: 21px; line-height: 1.48; color: #222222; margin: 0 0 22px; max-width: 72ch; }
+  .meta-strip {
+    display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 12px 0;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--border);
+    margin-bottom: 32px; font-size: 15.5px; color: var(--muted);
+  }
+  .meta-strip strong { color: var(--ink); font-weight: 600; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 28px 0 36px; }
+  .kpi-card { background: var(--surface); border-top: 3px solid var(--ink); padding: 16px 18px; }
+  .kpi-card.alert { border-top-color: var(--accent); }
+  .kpi-label { font-size: 14.5px; color: var(--muted); margin-bottom: 4px; line-height: 1.3; }
+  .kpi-val {
+    font-family: 'Bebas Neue', sans-serif; font-size: 36px; line-height: 1;
+    letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+  .kpi-card.alert .kpi-val { color: var(--accent); }
+  .kpi-sub { font-size: 14px; color: var(--muted); margin-top: 5px; }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: -0.01em;
+    line-height: 1.02; text-transform: uppercase; margin: 44px 0 14px; padding-top: 14px;
+    border-top: 1px solid var(--rule); color: var(--ink);
+  }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  .callout { background: var(--surface); border-left: 4px solid var(--accent); padding: 18px 20px; margin: 24px 0; }
+  .callout-title { font-family: 'Bebas Neue', sans-serif; font-size: 21px; letter-spacing: 0.03em; margin: 0 0 6px; color: var(--ink); }
+  .callout p:last-child { margin-bottom: 0; }
+  code {
+    background: var(--surface); padding: 2px 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em; border: 1px solid #e0e0e0; overflow-wrap: anywhere;
+  }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 22px 0 28px; border: 1px solid var(--rule); background: var(--bg); }
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.4; min-width: 560px; }
+  thead th {
+    background: var(--ink); color: #ffffff; font-family: 'Bebas Neue', sans-serif;
+    font-size: 16.5px; letter-spacing: 0.05em; font-weight: 400; text-align: left; padding: 10px 12px; vertical-align: bottom;
+  }
+  tbody td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--surface-alt); }
+  tbody tr.row-total td { background: var(--surface); border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); font-weight: 600; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cta-panel { background: var(--surface); border: 2px solid var(--rule); padding: 26px 24px; margin: 40px 0; }
+  .cta-panel h3 { margin-top: 0; font-size: 28px; font-family: 'Bebas Neue', sans-serif; text-transform: uppercase; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .btn {
+    display: inline-block; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.05em;
+    text-decoration: none; padding: 11px 20px; border: 2px solid var(--ink); color: var(--ink); background: var(--bg);
+  }
+  .btn:hover { background: var(--ink); color: #ffffff; }
+  .btn-red { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-red:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .btn-dark { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+  .btn-dark:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .faq-list { margin: 20px 0 36px; }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
+  .faq-q { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.01em; margin: 0 0 6px; color: var(--ink); }
+  .faq-a { margin: 0; color: #222222; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 18px; }
+  .related-card {
+    display: block; text-decoration: none; color: var(--ink); background: var(--surface-alt);
+    border: 1px solid var(--border); border-top: 3px solid var(--ink); padding: 15px 16px;
+  }
+  .related-card:hover { border-color: var(--ink); border-top-color: var(--accent); }
+  .related-kicker { font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 4px; }
+  .related-title { font-family: 'EB Garamond', Georgia, serif; font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .site-footer { background: #0a0a0a; color: #ffffff; border-top: 4px solid var(--accent); padding: 40px 24px 48px; margin-top: 48px; }
+  .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start; }
+  .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.03em; margin-bottom: 6px; }
+  .footer-note { font-size: 16px; color: #d4d4d4; max-width: 56ch; margin: 0 0 8px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 16.5px; }
+  .footer-links a { color: #ffffff; text-decoration: underline; }
+  .footer-links a:hover { color: #ff7b73; }
+  @media (max-width: 640px) {
+    body { font-size: 17.5px; }
+    .header-inner { padding: 14px 16px; }
+    .page-wrap { padding: 28px 16px 56px; }
+    .nav-link { font-size: 15.5px; padding: 7px 10px; }
+    .cta-panel { padding: 20px 16px; }
+  }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a Base Year Stop CAM reconciliation calculated in a commercial office lease?", "acceptedAnswer": {"@type": "Answer", "text": "Under a Base Year Stop (Modified Gross or Full-Service Gross) lease, the tenant pays zero operating expense pass-throughs during Year 1. In Year 2 and beyond, the tenant owes MAX(0, Current Year Eligible OpEx - Base Year OpEx) multiplied by the tenant's Pro-Rata Share (Suite RSF / Total Building GLA), or equivalently MAX(0, Current OpEx PSF - Base Year Stop PSF) x Suite RSF."}}, {"@type": "Question", "name": "What is the 95% Base Year Gross-Up Trap that overcharges commercial tenants?", "acceptedAnswer": {"@type": "Answer", "text": "If a building is only 65% occupied during your Base Year, variable utilities and janitorial costs are artificially low. If the landlord fails to gross up variable Base Year expenses to 95% occupancy—while grossing up Year 2 expenses—your Base Year Stop is permanently depressed, forcing you to overpay every single year of your lease."}}, {"@type": "Question", "name": "What is the difference between a Base Year Stop and a Fixed Dollar Expense Stop?", "acceptedAnswer": {"@type": "Answer", "text": "A Base Year Stop uses actual Year 1 building operating expenses (for example, 2025 actual expenses of $9.20/SF) as the tenant's floor, whereas an Expense Stop sets a fixed contractual dollar amount per square foot (such as $8.50/SF) regardless of what the building actually spent in Year 1."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CAMTrueUp — Base Year Stop & NNN CAM Reconciliation Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web Browser, Chrome Extension", "url": "https://effe88.github.io/camtrueup/", "mainEntityOfPage": "https://effe88.github.io/camtrueup/guides/base-year-stop-cam-reconciliation-calculator.html", "description": "Offline commercial lease Base Year Stop, Expense Stop, and NNN CAM reconciliation calculator verifying gross-up consistency, CapEx exclusions, and annual true-up balances.", "offers": [{"@type": "Offer", "name": "Interactive Demo", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Tenant Audit Pass", "price": "49.00", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Landlord Building Pass", "price": "79.00", "priceCurrency": "USD"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>CAMTRUEUP</span>
+        <span class="brand-tag">Base Year Stop &amp; NNN Calculator</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">App Home</a>
+        <a class="nav-link" href="https://chromewebstore.google.com/detail/gabapemafkkchdgkajbphldamjkongco" target="_blank" rel="noopener noreferrer">Chrome Extension</a>
+        <a class="nav-link dark" href="../index.html?demo=landlord">Landlord Demo</a>
+        <a class="nav-link primary" href="../index.html?demo=tenant">Tenant Audit Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="breadcrumb">
+      <a href="../index.html">CAMTrueUp</a> &rsaquo; <a href="#more-guides">CRE CAM Guides</a> &rsaquo; <span>Base Year Stop CAM Reconciliation</span>
+    </div>
+
+    <div class="eyebrow">Modified Gross &amp; Office Lease Math &middot; 2026 Edition</div>
+    <h1>Base Year Stop CAM Reconciliation Formula &amp; Audit Guide</h1>
+    <p class="lead">Office, medical, and dental tenants on Modified Gross or Full-Service Gross leases do not pay operating expenses from dollar one—you only owe increases <em>above</em> your Base Year Stop. Yet a single un-grossed-up Base Year or asymmetric CapEx line can inflate your bill by $3,000&ndash;$15,000+ every single year of the lease.</p>
+
+    <div class="meta-strip">
+      <span><strong>Formula:</strong> <code>MAX(0, Current_OpEx_PSF &minus; Base_Year_PSF) &times; Suite_RSF</code></span>
+      <span><strong>Updated:</strong> December 22, 2026</span>
+      <span><strong>Privacy:</strong> 100% Offline Calculator on Your Own Computer</span>
+    </div>
+
+    <section class="kpi-grid" aria-label="Worked Base Year Stop office lease example">
+      <div class="kpi-card">
+        <div class="kpi-label">Example Office Suite</div>
+        <div class="kpi-val">5,000 RSF</div>
+        <div class="kpi-sub">50,000 SF Building (10.00%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">2025 Base Year Stop</div>
+        <div class="kpi-val">$9.40 / SF</div>
+        <div class="kpi-sub">Grossed up cleanly to 95%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">2026 Actual Eligible OpEx</div>
+        <div class="kpi-val">$10.35 / SF</div>
+        <div class="kpi-sub">+$0.95/SF over Base Year</div>
+      </div>
+      <div class="kpi-card alert">
+        <div class="kpi-label">True 2026 Escalation Due</div>
+        <div class="kpi-val">$4,750.00</div>
+        <div class="kpi-sub">$0.95/SF &times; 5,000 RSF</div>
+      </div>
+    </section>
+
+    <article>
+      <h2>1. Exact Excel Formula for Base Year Stop &amp; Expense Stop Leases</h2>
+      <p>Whether your lease specifies a calendar <strong>Base Year</strong> (e.g., actual 2025 operating expenses) or a fixed dollar <strong>Expense Stop</strong> (e.g., <code>$9.40/RSF</code>), the core annual pass-through formula is strictly bounded at zero—you never owe a balance if building expenses drop below your stop:</p>
+      <div class="callout">
+        <div class="callout-title">Copy-Paste Excel Formulas</div>
+        <p><strong>Building-Pool Method:</strong> <code>=MAX(0, ROUND((Current_Eligible_Pool - Base_Year_Eligible_Pool) * (Suite_RSF / Total_Building_GLA), 2))</code></p>
+        <p><strong>PSF Method:</strong> <code>=MAX(0, ROUND((Current_OpEx_PSF - Base_Year_Stop_PSF) * Suite_RSF, 2))</code></p>
+        <p><strong>Partial-Year Proration:</strong> <code>=ROUND(Annual_Escalation * (Days_Occupied_In_Year / 365), 2)</code></p>
+      </div>
+
+      <h2>2. The #1 Base Year Audit Trap: Asymmetric 95% Gross-Up</h2>
+      <p>Suppose your 50,000 SF medical office building was only <strong>70% occupied</strong> during your 2025 Base Year, and climbed to <strong>95% occupied</strong> in 2026. If the landlord fails to gross up variable utilities, trash, and janitorial in your 2025 Base Year—while billing full 95%-occupied expenses in 2026—your Base Year Stop looks artificially low by $1.10/SF ($5,500/year in permanent overcharges on a 5,000 SF suite!).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Operating Cost Bucket (50,000 SF Building)</th>
+              <th class="num">2025 Unadjusted (70% Occ)</th>
+              <th class="num">2025 Grossed Up (95% Occ)</th>
+              <th class="num">2026 Actual (95% Occ)</th>
+              <th class="num">True Over-Base Increase</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fixed Property Taxes &amp; Hazard Insurance</td>
+              <td class="num">$240,000.00</td>
+              <td class="num">$240,000.00</td>
+              <td class="num">$257,500.00</td>
+              <td class="num">+$17,500.00</td>
+            </tr>
+            <tr>
+              <td>Variable Utilities, Water, Trash &amp; Janitorial</td>
+              <td class="num">$110,526.32</td>
+              <td class="num">$150,000.00</td>
+              <td class="num">$170,000.00</td>
+              <td class="num">+$20,000.00</td>
+            </tr>
+            <tr>
+              <td>Controllable Repairs, Landscaping &amp; Admin</td>
+              <td class="num">$80,000.00</td>
+              <td class="num">$80,000.00</td>
+              <td class="num">$90,000.00</td>
+              <td class="num">+$10,000.00</td>
+            </tr>
+            <tr class="row-total">
+              <td>Total Building Eligible Pool (PSF)</td>
+              <td class="num">$430,526.32 ($8.61)</td>
+              <td class="num">$470,000.00 ($9.40)</td>
+              <td class="num">$517,500.00 ($10.35)</td>
+              <td class="num">+$47,500.00 (+$0.95)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Look at the dollar swing for one 5,000 SF (10%) tenant:</strong> Without grossing up the 70%-occupied Base Year, the landlord bills <code>($517,500 &minus; $430,526.32) &times; 10% = $8,697.37</code>. With apples-to-apples 95% variable Base Year gross-up, the true obligation is <strong><code>$4,750.00</code></strong>—catching <strong><code>$3,947.37</code></strong> in overcharges in a single year (nearly <strong>$20,000</strong> over a 5-year lease term!).</p>
+
+      <h2>3. Three More Apples-to-Apples Base Year Checks</h2>
+      <ol>
+        <li><strong>Same Expense Categories in Both Years:</strong> If the landlord introduces a brand-new security patrol or property management line in Year 2 that did not exist in the Base Year, many commercial leases require adding that category's Base Year equivalent before billing escalation.</li>
+        <li><strong>Property Tax Reassessment Spikes:</strong> Verify whether your Base Year property tax bill reflected a fully assessed building—or an unassessed shell/construction year—and check if your lease includes Prop-13 / sale-reassessment protection.</li>
+        <li><strong>Strip Excluded CapEx in Comparison Years:</strong> Full roof replacements, chiller swaps, elevator modernizations, broker commissions, and entity legal fees cannot be slipped into Year 2–5 operating pools to inflate the gap above your Base Year Stop.</li>
+      </ol>
+    </article>
+
+    <section class="cta-panel" aria-label="Run CAMTrueUp offline calculator">
+      <h3>Audit Base Year Stop &amp; NNN Reconciliations Offline Today</h3>
+      <p>CAMTrueUp supports Base Year Stop, Expense Stop, and NNN leases directly on your own computer—drop your QuickBooks Online, AppFolio, Buildium, or Xero CSV and export a 62-formula Excel workbook (<code>.xlsx</code>) + dispute letter for <strong>$49 once</strong> (Tenant) or <strong>$79 once</strong> (Landlord).</p>
+      <div class="cta-actions">
+        <a class="btn btn-red" href="../index.html?demo=tenant">Run Tenant Audit Demo</a>
+        <a class="btn btn-dark" href="../index.html?demo=landlord">Run Landlord Sample</a>
+        <a class="btn" href="../samples/harbor_dental_audit_verified.xlsx" download="cam_tenant_audit_template_2026.xlsx">Download Sample Audit Excel (.xlsx)</a>
+      </div>
+    </section>
+
+    <section aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">How is a Base Year Stop CAM reconciliation calculated?</div>
+          <p class="faq-a">Subtract your Base Year Eligible Operating Expenses per square foot from the Current Year Eligible Operating Expenses per square foot, floor at zero, and multiply by your Suite RSF: <code>=MAX(0, (Current_PSF - Base_Year_PSF) * Suite_RSF)</code>.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Must a landlord gross up the Base Year if the building was partially vacant?</div>
+          <p class="faq-a">Yes, under standard commercial office leases—if the lease allows the landlord to gross up variable operating costs to 95% occupancy in subsequent years, variable costs in the Base Year must also be grossed up to 95% for an apples-to-apples baseline.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can a Base Year Stop produce a rent credit if expenses drop below Year 1?</div>
+          <p class="faq-a">Normally no—Base Year Stops have a zero floor (<code>MAX(0, ...)</code>), meaning you pay $0 escalation if actual expenses fall below the Base Year, though you still receive a credit for any monthly estimated escalations you overpaid during the current year.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="more-guides" aria-label="More CRE CAM guides">
+      <h2>More 2026&ndash;2027 CRE CAM &amp; NNN Guides</h2>
+      <div class="related-grid">
+        <a class="related-card" href="how-to-calculate-nnn-cam-charges-commercial-lease.html">
+          <div class="related-kicker">NNN Formula</div>
+          <div class="related-title">How to Calculate NNN &amp; CAM Charges (4-Step Guide)</div>
+        </a>
+        <a class="related-card" href="cam-vacancy-gross-up-calculator-fixed-vs-variable.html">
+          <div class="related-kicker">Gross-Up Math</div>
+          <div class="related-title">CRE CAM Vacancy Gross-Up: Variable vs. Fixed Expenses</div>
+        </a>
+        <a class="related-card" href="cam-reconciliation-excel-template-free-download.html">
+          <div class="related-kicker">Free .xlsx Download</div>
+          <div class="related-title">2026 CAM Reconciliation Excel Template (62 Live Formulas)</div>
+        </a>
+        <a class="related-card" href="cam-audit-software-for-commercial-tenants.html">
+          <div class="related-kicker">Buyer Guide</div>
+          <div class="related-title">Best Offline CAM Audit Software for Commercial Tenants</div>
+        </a>
+        <a class="related-card" href="commercial-cam-reconciliation-letter-template.html">
+          <div class="related-kicker">Dispute Letter</div>
+          <div class="related-title">30-Day CAM Dispute &amp; Reservation-of-Rights Letter</div>
+        </a>
+        <a class="related-card" href="what-expenses-are-excluded-from-cam-charges-capex-list.html">
+          <div class="related-kicker">CapEx Checklist</div>
+          <div class="related-title">Excluded CAM Expenses: Complete Non-Recoverable List</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">CAMTRUEUP &middot; CLEARDESK TOOLS</div>
+        <p class="footer-note">Accounting &amp; spreadsheet utility; not legal advice. Every calculation runs strictly on your own computer with zero financial file uploads.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://effe88.github.io/">ClearDesk Tools</a>
+        <a href="../index.html">Workspace</a>
+        <a href="https://chromewebstore.google.com/detail/gabapemafkkchdgkajbphldamjkongco" target="_blank" rel="noopener noreferrer">Chrome Extension</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="mailto:pureporestudio@gmail.com">pureporestudio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

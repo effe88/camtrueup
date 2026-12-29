@@ -15,6 +15,7 @@ CAMTrueUp converts **QuickBooks Online (`Profit and Loss by Class`)**, **Xero**,
 ## 2026–2027 CAM Reconciliation & Tenant Audit Guides
 - [Best Commercial Rental Property & CAM Software for Small Landlords (2026)](https://effe88.github.io/camtrueup/guides/best-cam-software-small-commercial-landlords.html)
 - [What Does CAM Stand For? Pro-Rata Share (RSF / GLA) & CAM Cap Formula Guide](https://effe88.github.io/camtrueup/guides/pro-rata-share-what-does-cam-stand-for.html)
+- [Operating Lease Amortization Schedule (ASC 842) vs. Variable CAM & CapEx Math](https://effe88.github.io/camtrueup/guides/operating-lease-amortization-schedule-cam-capex.html)
 - [CAM True-Up Services vs. Offline DIY Software ($49/$79 vs. $1,500–$5,000+)](https://effe88.github.io/camtrueup/guides/cam-true-up-services-vs-diy-software.html)
 - [Best Offline CAM Audit Software for Commercial Tenants](https://effe88.github.io/camtrueup/guides/cam-audit-software-for-commercial-tenants.html)
 - [2026 Commercial CAM Reconciliation Excel Template Free Sample (.xlsx)](https://effe88.github.io/camtrueup/guides/cam-reconciliation-excel-template-free-download.html)

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>Operating Lease Amortization Schedule (ASC 842) vs. Variable CAM &amp; CapEx Math (2026) | CAMTrueUp</title>
+  <meta name="description" content="Exact Excel formulas for an ASC 842 operating lease amortization schedule (ROU asset and lease liability), why variable NNN CAM true-ups stay off the schedule, and how to audit IRS useful-life CapEx pass-throughs." />
+  <link rel="canonical" href="https://effe88.github.io/camtrueup/guides/operating-lease-amortization-schedule-cam-capex.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Operating Lease Amortization Schedule (ASC 842) vs. Variable CAM &amp; CapEx Math (2026) | CAMTrueUp" />
+  <meta property="og:description" content="Exact Excel formulas for an ASC 842 operating lease amortization schedule, why variable CAM charges stay off the ROU liability, and how to catch single-year CapEx overcharges." />
+  <meta property="og:url" content="https://effe88.github.io/camtrueup/guides/operating-lease-amortization-schedule-cam-capex.html" />
+  <meta property="og:site_name" content="CAMTrueUp" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Operating Lease Amortization Schedule (ASC 842) vs. Variable CAM &amp; CapEx Math (2026)" />
+  <meta name="twitter:description" content="Build an ASC 842 operating lease amortization schedule in Excel and separate variable NNN CAM true-ups and excluded CapEx cleanly offline." />
+  <link rel="stylesheet" href="../fonts.css" />
+  <style>
+  :root {
+    --bg: #ffffff; --surface: #f2f2f2; --surface-alt: #fafafa; --ink: #0a0a0a;
+    --muted: #595959; --accent: #d92b21; --accent-dark: #b32018; --border: #d4d4d4; --rule: #0a0a0a;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'EB Garamond', Georgia, serif; font-size: 18.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-dark); }
+  .site-header { border-bottom: 2px solid var(--rule); background: var(--bg); }
+  .header-inner { max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .brand { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand-mark { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.02em; line-height: 1; }
+  .brand-dot { display: inline-block; width: 9px; height: 9px; background: var(--accent); margin-right: 2px; }
+  .brand-tag { font-size: 14px; color: var(--muted); }
+  .header-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .nav-link { font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 0.05em; text-decoration: none; color: var(--ink); padding: 8px 13px; border: 1px solid var(--border); background: var(--bg); white-space: nowrap; }
+  .nav-link:hover { border-color: var(--ink); color: var(--ink); }
+  .nav-link.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .nav-link.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .nav-link.dark { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+  .nav-link.dark:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .page-wrap { max-width: 920px; margin: 0 auto; padding: 44px 24px 80px; }
+  .breadcrumb { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
+  .breadcrumb a { color: var(--muted); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--accent); text-decoration: underline; }
+  .eyebrow { font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 0.09em; color: var(--accent); text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5.8vw, 4.2rem); letter-spacing: -0.02em; line-height: 0.94; text-transform: uppercase; margin: 0 0 18px; color: var(--ink); }
+  .lead { font-size: 21px; line-height: 1.48; color: #222222; margin: 0 0 22px; max-width: 72ch; }
+  .meta-strip { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--border); margin-bottom: 32px; font-size: 15.5px; color: var(--muted); }
+  .meta-strip strong { color: var(--ink); font-weight: 600; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 28px 0 36px; }
+  .kpi-card { background: var(--surface); border-top: 3px solid var(--ink); padding: 16px 18px; }
+  .kpi-card.alert { border-top-color: var(--accent); }
+  .kpi-label { font-size: 14.5px; color: var(--muted); margin-bottom: 4px; line-height: 1.3; }
+  .kpi-val { font-family: 'Bebas Neue', sans-serif; font-size: 36px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .kpi-card.alert .kpi-val { color: var(--accent); }
+  .kpi-sub { font-size: 14px; color: var(--muted); margin-top: 5px; }
+  h2 { font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: -0.01em; line-height: 1.02; text-transform: uppercase; margin: 44px 0 14px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--ink); }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  pre { background: #0a0a0a; color: #f5f5f5; padding: 16px 18px; overflow-x: auto; max-width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.5; margin: 18px 0 24px; border-left: 4px solid var(--accent); }
+  .callout { background: var(--surface); border-left: 4px solid var(--accent); padding: 18px 20px; margin: 24px 0; }
+  .callout-title { font-family: 'Bebas Neue', sans-serif; font-size: 21px; letter-spacing: 0.03em; margin: 0 0 6px; color: var(--ink); }
+  .callout p:last-child { margin-bottom: 0; }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 22px 0 28px; border: 1px solid var(--rule); background: var(--bg); }
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.4; min-width: 560px; }
+  thead th { background: var(--ink); color: #ffffff; font-family: 'Bebas Neue', sans-serif; font-size: 16.5px; letter-spacing: 0.05em; font-weight: 400; text-align: left; padding: 10px 12px; }
+  tbody td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--surface-alt); }
+  tbody tr.row-flag td { background: #fff5f4; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cta-panel { background: var(--surface); border: 2px solid var(--rule); padding: 26px 24px; margin: 40px 0; }
+  .cta-panel h3 { margin-top: 0; font-size: 28px; font-family: 'Bebas Neue', sans-serif; text-transform: uppercase; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .btn { display: inline-block; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.05em; text-decoration: none; padding: 11px 20px; border: 2px solid var(--ink); color: var(--ink); background: var(--bg); }
+  .btn:hover { background: var(--ink); color: #ffffff; }
+  .btn-red { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn-red:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #ffffff; }
+  .btn-dark { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+  .btn-dark:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .faq-list { margin: 20px 0 36px; }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
+  .faq-q { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.01em; margin: 0 0 6px; color: var(--ink); }
+  .faq-a { margin: 0; color: #222222; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 18px; }
+  .related-card { display: block; text-decoration: none; color: var(--ink); background: var(--surface-alt); border: 1px solid var(--border); border-top: 3px solid var(--ink); padding: 15px 16px; }
+  .related-card:hover { border-color: var(--ink); border-top-color: var(--accent); }
+  .related-kicker { font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 4px; }
+  .related-title { font-family: 'EB Garamond', Georgia, serif; font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .site-footer { background: #0a0a0a; color: #ffffff; border-top: 4px solid var(--accent); padding: 40px 24px 48px; margin-top: 48px; }
+  .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start; }
+  .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.03em; margin-bottom: 6px; }
+  .footer-note { font-size: 16px; color: #d4d4d4; max-width: 56ch; margin: 0 0 8px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 16.5px; }
+  .footer-links a { color: #ffffff; text-decoration: underline; }
+  .footer-links a:hover { color: #ff7b73; }
+  @media (max-width: 640px) {
+    body { font-size: 17.5px; }
+    .header-inner { padding: 14px 16px; }
+    .page-wrap { padding: 28px 16px 56px; }
+    .nav-link { font-size: 15.5px; padding: 7px 10px; }
+    .cta-panel { padding: 20px 16px; }
+  }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are variable CAM charges included in an ASC 842 operating lease amortization schedule?","acceptedAnswer":{"@type":"Answer","text":"No. Under ASC 842, variable NNN and Common Area Maintenance (CAM) charges that adjust to actual building operating expenses each year are excluded from the initial Right-of-Use (ROU) asset and lease liability schedule and are expensed as incurred, unless the lease specifies a fixed non-variable CAM fee and elects the practical expedient to combine components."}},{"@type":"Question","name":"How should capital expenditures (CapEx) be amortized inside a commercial CAM reconciliation?","acceptedAnswer":{"@type":"Answer","text":"Most commercial leases exclude capital replacements altogether. When a lease specifically permits cost-saving or law-mandated capital pass-throughs, the landlord must amortize the invoice straight-line over its IRS useful life (typically 15 years for parking lots or 39 years for roofs and structural work) rather than expensing 100% in a single reconciliation year."}},{"@type":"Question","name":"How do I verify an annual NNN CAM true-up without paying for enterprise CRE software?","acceptedAnswer":{"@type":"Answer","text":"Drop your QuickBooks, Xero, AppFolio, Buildium, or landlord CAM CSV into CAMTrueUp locally on your computer with zero cloud uploads. You can test the interactive audit free and unlock a 62-formula 4-tab Excel workbook and dispute letter for $49 once (tenants) or $79 once (landlords)."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CAMTrueUp","applicationCategory":"BusinessApplication","operatingSystem":"Web Browser, Chrome Extension","url":"https://effe88.github.io/camtrueup","mainEntityOfPage":"https://effe88.github.io/camtrueup/guides/operating-lease-amortization-schedule-cam-capex.html","description":"100% offline commercial real estate NNN CAM reconciliation and tenant overcharge audit calculator generating 62-formula 4-tab Excel (.xlsx) workbooks.","offers":[{"@type":"Offer","name":"Tenant Audit Pass","price":"49.00","priceCurrency":"USD"},{"@type":"Offer","name":"Landlord Building Pass","price":"79.00","priceCurrency":"USD"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark"><span class="brand-dot" aria-hidden="true"></span>CAMTRUEUP</span>
+        <span class="brand-tag">Offline NNN Reconciliation Engine</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">App Home</a>
+        <a class="nav-link" href="https://chromewebstore.google.com/detail/gabapemafkkchdgkajbphldamjkongco" target="_blank" rel="noopener noreferrer">Chrome Extension</a>
+        <a class="nav-link dark" href="../index.html?demo=landlord">Run Landlord Sample</a>
+        <a class="nav-link primary" href="../index.html?demo=tenant">Run Tenant Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="breadcrumb">
+      <a href="https://effe88.github.io/">ClearDesk Tools</a> &rsaquo; <a href="../index.html">CAMTrueUp</a> &rsaquo; <span>Operating Lease Schedule &amp; CapEx Guide</span>
+    </div>
+
+    <div class="eyebrow">ASC 842 &amp; Commercial CAM Math (2026) &middot; 5 min read</div>
+    <h1>Operating Lease Amortization Schedule (ASC 842) vs. Variable CAM &amp; CapEx Math</h1>
+    <p class="lead">Controllers and commercial tenants build an <strong>ASC 842 operating lease amortization schedule</strong> to track fixed base rent on the balance sheet—then get blindsided every Q1 by variable CAM true-ups containing unamortized landlord CapEx. Here are the exact Excel formulas for both.</p>
+
+    <div class="meta-strip">
+      <span><strong>For:</strong> Commercial Tenants, Controllers &amp; Small CRE Landlords</span>
+      <span><strong>Updated:</strong> December 29, 2026</span>
+      <span><strong>Privacy:</strong> 100% Offline Calculator (Zero Cloud Uploads)</span>
+    </div>
+
+    <section class="kpi-grid" aria-label="Key lease schedule metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">ASC 842 Schedule</div>
+        <div class="kpi-val">FIXED RENT</div>
+        <div class="kpi-sub">ROU Asset &amp; Lease Liability</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Variable NNN / CAM</div>
+        <div class="kpi-val">EXPENSED</div>
+        <div class="kpi-sub">Excluded from ROU liability</div>
+      </div>
+      <div class="kpi-card alert">
+        <div class="kpi-label">Roof / Structural CapEx</div>
+        <div class="kpi-val">39 YEARS</div>
+        <div class="kpi-sub">Never 100% in Year 1 CAM</div>
+      </div>
+      <div class="kpi-card alert">
+        <div class="kpi-label">Parking Lot Repaving</div>
+        <div class="kpi-val">15 YEARS</div>
+        <div class="kpi-sub">IRS useful life amortization</div>
+      </div>
+    </section>
+
+    <article>
+      <h2>1. Core ASC 842 Operating Lease Amortization Schedule Formulas (Excel)</h2>
+      <p>For a standard commercial operating lease with fixed monthly rent (and fixed annual escalations), calculate the initial Lease Liability as the present value of all fixed payments discounted at your incremental borrowing rate (IBR), then roll each month forward:</p>
+      <pre>Beginning_Liability = Prior_Month_Ending_Liability
+Monthly_Interest    = Beginning_Liability * (Annual_Discount_Rate / 12)
+Liability_Reduction = Monthly_Fixed_Base_Rent - Monthly_Interest
+Ending_Liability    = Beginning_Liability - Liability_Reduction
+Straight_Line_Rent  = Total_Fixed_Lease_Payments / Total_Lease_Months
+ROU_Asset_Amort     = Straight_Line_Rent - Monthly_Interest</pre>
+
+      <h2>2. Where Variable CAM True-Ups &amp; CapEx Amortization Fit</h2>
+      <p>Because real estate taxes, building insurance, snow removal, and Common Area Maintenance fluctuate with actual vendor invoices, <strong>variable CAM stays outside your ASC 842 liability schedule</strong> and hits rent/occupancy expense as incurred—making your annual Q1 reconciliation audit critical.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Commercial Lease Line Item</th>
+              <th>ASC 842 Balance Sheet?</th>
+              <th>Permitted Annual CAM Treatment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fixed Monthly Base Rent &amp; Fixed Steps</strong></td>
+              <td>Yes (ROU Asset &amp; Liability)</td>
+              <td>Tracked on lease amortization schedule</td>
+            </tr>
+            <tr>
+              <td><strong>Operating CAM, Property Tax &amp; Insurance</strong></td>
+              <td>No (Expensed as Incurred)</td>
+              <td>Pass-through at exact Pro-Rata Share (<code>RSF / GLA</code>)</td>
+            </tr>
+            <tr class="row-flag">
+              <td><strong>Roof Replacement, Repaving, HVAC Chiller (CapEx)</strong></td>
+              <td>No (Landlord Capital Asset)</td>
+              <td>100% excluded—or amortized over IRS useful life (15–39 yrs) only if expressly allowed by lease</td>
+            </tr>
+            <tr class="row-flag">
+              <td><strong>Leasing Broker Commissions &amp; Other Suite TIs</strong></td>
+              <td>No</td>
+              <td>100% excluded from tenant operating CAM pools</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Catching Single-Year CapEx Dumps Inside CAM True-Ups</h2>
+      <p>Suppose a landlord replaces an entire plaza roof for <strong>$156,000</strong> and drops the full invoice into annual CAM instead of excluding it (or amortizing over 39 years = <strong>$4,000/year</strong>). For a 4,000 RSF tenant in a 25,000 SF building (<code>16.00%</code> Pro-Rata Share), that single error turns a $640 amortized share into a <strong>$24,960</strong> year-end surprise bill—a <strong>$24,320</strong> overcharge.</p>
+
+      <div class="callout">
+        <div class="callout-title">Audit Your Annual CAM Statement Locally in 10 Minutes</div>
+        <p>Before paying a surprise year-end true-up invoice, run the numbers inside CAMTrueUp on your own computer—even with Wi-Fi turned off. Inspect our pre-loaded <strong>Harbor Dental ($10,321.10 overcharge)</strong> sample audit and open 62-formula Excel workbook free first.</p>
+      </div>
+    </article>
+
+    <section class="cta-panel" aria-label="Audit your CAM reconciliation offline">
+      <h3>Verify Your CAM True-Up &amp; CapEx Math Offline</h3>
+      <p>Drop a landlord CAM bill or QuickBooks/AppFolio/Buildium/Xero GL CSV locally on your computer—zero account signup, zero files uploaded.</p>
+      <div class="cta-actions">
+        <a class="btn btn-red" href="../index.html?demo=tenant">Run Tenant Overcharge Audit</a>
+        <a class="btn btn-dark" href="../index.html?demo=landlord">Run Landlord Sample</a>
+        <a class="btn" href="../samples/harbor_dental_audit_verified.xlsx" download="camtrueup_tenant_audit_sample.xlsx">Download Sample Excel (.xlsx)</a>
+        <a class="btn" href="https://chromewebstore.google.com/detail/gabapemafkkchdgkajbphldamjkongco" target="_blank" rel="noopener noreferrer">Chrome Extension</a>
+      </div>
+    </section>
+
+    <section aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Are variable CAM charges included in an ASC 842 operating lease amortization schedule?</div>
+          <p class="faq-a">No. Under ASC 842, variable NNN and Common Area Maintenance (CAM) charges that adjust to actual building operating expenses each year are excluded from the initial Right-of-Use (ROU) asset and lease liability schedule and are expensed as incurred, unless the lease specifies a fixed non-variable CAM fee and elects the practical expedient to combine components.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How should capital expenditures (CapEx) be amortized inside a commercial CAM reconciliation?</div>
+          <p class="faq-a">Most commercial leases exclude capital replacements altogether. When a lease specifically permits cost-saving or law-mandated capital pass-throughs, the landlord must amortize the invoice straight-line over its IRS useful life (typically 15 years for parking lots or 39 years for roofs and structural work) rather than expensing 100% in a single reconciliation year.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do I verify an annual NNN CAM true-up without paying for enterprise CRE software?</div>
+          <p class="faq-a">Drop your QuickBooks, Xero, AppFolio, Buildium, or landlord CAM CSV into CAMTrueUp locally on your computer with zero cloud uploads. You can test the interactive audit free and unlock a 62-formula 4-tab Excel workbook and dispute letter for $49 once (tenants) or $79 once (landlords).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="more-guides" aria-label="More CRE CAM guides">
+      <h2>More 2026–2027 CRE CAM &amp; NNN Guides</h2>
+      <div class="related-grid">
+        <a class="related-card" href="what-expenses-are-excluded-from-cam-charges-capex-list.html">
+          <div class="related-kicker">CapEx Exclusion List</div>
+          <div class="related-title">What Expenses Are Excluded From CAM Charges? Complete CapEx List</div>
+        </a>
+        <a class="related-card" href="best-cam-software-small-commercial-landlords.html">
+          <div class="related-kicker">Small Landlord Stack</div>
+          <div class="related-title">Best Commercial Rental Property &amp; CAM Software for Small Landlords</div>
+        </a>
+        <a class="related-card" href="pro-rata-share-what-does-cam-stand-for.html">
+          <div class="related-kicker">Core Lease Math</div>
+          <div class="related-title">What Does CAM Stand For? Pro-Rata Share &amp; CAM Cap Formula Guide</div>
+        </a>
+        <a class="related-card" href="cam-vacancy-gross-up-calculator-fixed-vs-variable.html">
+          <div class="related-kicker">95% Gross-Up Math</div>
+          <div class="related-title">CRE CAM Vacancy Gross-Up Formula: Fixed vs. Variable Rules</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">CAMTRUEUP &middot; CLEARDESK TOOLS</div>
+        <p class="footer-note">Independent offline financial utility; not legal or CPA advice. Every calculation runs strictly on your own computer with zero financial data uploads.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://effe88.github.io/">ClearDesk Tools Hub</a>
+        <a href="../index.html">Workspace</a>
+        <a href="https://chromewebstore.google.com/detail/gabapemafkkchdgkajbphldamjkongco" target="_blank" rel="noopener noreferrer">Chrome Extension</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="mailto:pureporestudio@gmail.com">pureporestudio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

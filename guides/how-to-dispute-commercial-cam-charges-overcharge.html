@@ -560,7 +560,7 @@
         <li><strong>Request Itemized GL Backup &amp; Preserve Your Clock:</strong> Never audit from a 4-line summary invoice. Immediately send a short written notice requesting the line-item General Ledger export (CSV/Excel), building occupancy percentage, and invoice detail for any capital or management lines—explicitly reserving your lease audit window.</li>
         <li><strong>Verify Total Building GLA Denominator vs. Leased Area:</strong> Divide your Suite RSF by Total Building GLA from your lease. If your billed share jumps during high-vacancy years, the landlord shrunk the denominator to <em>leased</em> square footage (<code>DENOMINATOR_TRAP</code>).</li>
         <li><strong>Flag Excluded CapEx &amp; Ownership Costs:</strong> Scan every account for roof replacements, parking lot repaving, chiller/HVAC replacements, broker leasing commissions, tenant improvements, debt service, depreciation, and LLC legal/tax fees.</li>
-        <li><strong>Verify Fixed vs. Variable Vacancy Gross-Up:</strong> Confirm the gross-up factor (e.g., <code>95% &divide; Actual Occupancy %</code>) was applied <em>only</em> to usage-sensitive utilities and janitorial—never to real estate taxes or master insurance (<code>ILLEGAL_FIXED_GROSS_UP</code>).</li>
+        <li><strong>Verify Fixed vs. Variable Vacancy Gross-Up:</strong> Confirm the gross-up factor (e.g., <code>95% &divide; Actual Occupancy %</code>) was applied <em>only</em> to usage-sensitive utilities and janitorial—never to real estate taxes or master insurance (<code>FIXED_GROSS_UP_FLAG</code>).</li>
         <li><strong>Verify Cumulative vs. Compounding Cap &amp; Admin Fee Math:</strong> Recompute your Controllable CAM ceiling using your lease's exact wording (Simple YoY vs. Cumulative vs. Compounding) and verify that management/admin fees are capped against eligible non-tax/insurance CAM if specified.</li>
         <li><strong>Send Your Itemized Calculation Table Before the Deadline:</strong> Deliver a concise written objection attaching the line-by-line variance table and tendering any undisputed net true-up balance before the audit window closes.</li>
       </ol>
@@ -595,7 +595,7 @@
               <td class="num">$2,820.51</td>
             </tr>
             <tr class="row-flag">
-              <td><span class="badge red">ILLEGAL_FIXED_GROSS_UP</span></td>
+              <td><span class="badge red">FIXED_GROSS_UP_FLAG</span></td>
               <td><code>$92,400.00</code> Tax &amp; Insurance grossed 84% &rarr; 95% (+<code>$12,100.00</code>)</td>
               <td class="num">$1,440.48</td>
               <td>Not applied in this lease ($0.00)</td>
